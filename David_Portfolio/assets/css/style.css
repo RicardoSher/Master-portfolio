@@ -58,6 +58,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /*--------------------------------------------------------------
+# Professional Enhancements
+--------------------------------------------------------------*/
+.btn-download-cv {
+  display: inline-block;
+  background: #149ddd;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 16px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn-download-cv:hover {
+  background: #0d7ab5;
+  color: #fff;
+}
+
+/*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
 #header {
@@ -110,6 +131,16 @@ h1, h2, h3, h4, h5, h6 {
   background: #149ddd;
   color: #fff;
   text-decoration: none;
+}
+#header::-webkit-scrollbar {
+  width: 4px;
+}
+#header::-webkit-scrollbar-track {
+  background: #040b14;
+}
+#header::-webkit-scrollbar-thumb {
+  background: #149ddd;
+  border-radius: 2px;
 }
 
 #main {
@@ -365,7 +396,7 @@ section {
 }
 
 /*--------------------------------------------------------------
-# Akills
+# Skills
 --------------------------------------------------------------*/
 .skills .progress {
   height: 60px;
