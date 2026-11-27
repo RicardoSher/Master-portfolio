@@ -1,22 +1,45 @@
-﻿<?php require_once 'database.php'; ?>
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>David K. Muchangi | Electronic Engineer &amp; Web Developer</title>
-  <meta content="David K. Muchangi – Electronic Engineer, Web Developer, and Tech Consultant based in Ruiru, Kenya. Expert in network planning, computer security, data recovery, and web applications." name="description">
-  <meta content="David Muchangi, Electronic Engineer, Web Developer, Kenya, Ruiru, Kiambu, Tech Consultant, Network Planning, Computer Security, CCTV Installation, Data Recovery" name="keywords">
+  <title>David K. Muchangi | Electrical Engineer, Data Analyst &amp; Frequency Spectrum Engineer – Nairobi, Kenya</title>
+  <meta name="description" content="David K. Muchangi – BSc. Electrical &amp; Electronic Engineer, Frequency Spectrum Engineer at Communication Authority of Kenya, Data Analyst, and AI/ML Engineer based in Nairobi, Kenya.">
+  <meta name="keywords" content="David Muchangi, Electrical Engineer, Electronic Engineer, Frequency Spectrum Engineer, Data Analyst, AI ML Engineer, Kenya, Nairobi, Westlands, Communication Authority, Cloud Factory, Network Operations, Web Developer, Kilb Dynamics">
+  <meta name="author" content="David K. Muchangi">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#040b14">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://davidmuchangi.com/">
+  <meta property="og:title" content="David K. Muchangi | Electrical Engineer &amp; Data Analyst – Nairobi, Kenya">
+  <meta property="og:description" content="Frequency Spectrum Engineer at Communication Authority of Kenya. BSc. Electrical &amp; Electronic Engineering. Data Analyst, AI/ML Engineer, and Tech Consultant.">
+  <meta property="og:image" content="assets/img/profile-img.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@daudimush1">
+  <meta name="twitter:title" content="David K. Muchangi | Electrical Engineer &amp; Data Analyst">
+  <meta name="twitter:description" content="Frequency Spectrum Engineer at Communication Authority of Kenya. BSc. Electrical &amp; Electronic Engineering. Data Analyst &amp; AI/ML Engineer.">
+  <meta name="twitter:image" content="assets/img/profile-img.jpg">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://davidmuchangi.com/">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link href="assets/img/favicon-16.png" rel="icon" type="image/png" sizes="16x16">
+  <link href="assets/img/favicon-192.png" rel="icon" type="image/png" sizes="192x192">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Google Fonts – preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
@@ -26,95 +49,148 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Template Main CSS File -->
+  <!-- Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
- <!-- ======================================================== -->
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David K. Muchangi",
+    "alternateName": "Kiura David Muchangi",
+    "jobTitle": "Frequency Spectrum Engineer",
+    "url": "https://davidmuchangi.com",
+    "image": "assets/img/profile-img.jpg",
+    "email": "kiuradavis@gmail.com",
+    "telephone": "+254723489194",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Westlands, Nairobi",
+      "addressRegion": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Communication Authority of Kenya",
+      "url": "https://ca.go.ke"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Technical University of Mombasa"
+    },
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "Network Security Associate 1 (Fortinet)" },
+      { "@type": "EducationalOccupationalCredential", "name": "Network Security Associate 2 (Fortinet)" },
+      { "@type": "EducationalOccupationalCredential", "name": "Oracle Cloud Infrastructure (OCI-1)" }
+    ],
+    "knowsAbout": [
+      "Frequency Spectrum Engineering", "RF Analysis", "Data Analysis",
+      "AI/ML Engineering", "Network Operations", "Web Development",
+      "Solar PV Systems", "GIS Mapping", "CCTV Installation"
+    ],
+    "sameAs": [
+      "https://twitter.com/daudimush1",
+      "https://www.facebook.com/kras.man.7/",
+      "https://www.instagram.com/sheryltesla/",
+      "https://www.linkedin.com/in/kiura-muchangi-387893a9/"
+    ]
+  }
+  </script>
 </head>
 
 
 <body>
 
   <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+  <button class="mobile-nav-toggle d-xl-none" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">
+    <i class="bi bi-list" aria-hidden="true"></i>
+  </button>
 
   <!-- ======= Header ======= -->
-  <header id="header">
+  <header id="header" role="banner">
     <div class="d-flex flex-column">
 
       <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.php">David K. Muchangi</a></h1>
+        <img src="assets/img/profile-img.jpg" alt="David K. Muchangi – Profile Photo" class="img-fluid rounded-circle">
+        <h1 class="text-light"><a href="index.html">David K. Muchangi</a></h1>
         <div class="social-links mt-3 text-center">
-          <a href="https://twitter.com/daudimush1" target="_blank" class="twitter"><i class="bx bxl-twitter"></i></a>
-          <a href="https://www.facebook.com/kras.man.7/" target="_blank" class="facebook"><i class="bx bxl-facebook"></i></a>
-          <a href="https://www.instagram.com/sheryltesla/" target="_blank" class="instagram"><i class="bx bxl-instagram"></i></a>
-          <a href="https://join.skype.com/invite/M8N2lqD8osOR" target="_blank" class="google-plus"><i class="bx bxl-skype"></i></a>
-          <a href="https://www.linkedin.com/in/kiura-muchangi-387893a9/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+          <a href="https://twitter.com/daudimush1" target="_blank" rel="noopener noreferrer" class="twitter" aria-label="Twitter profile"><i class="bx bxl-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/kras.man.7/" target="_blank" rel="noopener noreferrer" class="facebook" aria-label="Facebook profile"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/sheryltesla/" target="_blank" rel="noopener noreferrer" class="instagram" aria-label="Instagram profile"><i class="bx bxl-instagram" aria-hidden="true"></i></a>
+          <a href="https://join.skype.com/invite/M8N2lqD8osOR" target="_blank" rel="noopener noreferrer" class="google-plus" aria-label="Skype contact"><i class="bx bxl-skype" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/kiura-muchangi-387893a9/" target="_blank" rel="noopener noreferrer" class="linkedin" aria-label="LinkedIn profile"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
         </div>
       </div>
 
-      <nav id="navbar" class="nav-menu navbar">
+      <nav id="navbar" class="nav-menu navbar" role="navigation" aria-label="Main navigation">
         <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Projects</span></a></li>
-          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
+          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank" aria-hidden="true"></i> <span>Resume</span></a></li>
+          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content" aria-hidden="true"></i> <span>Projects</span></a></li>
+          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server" aria-hidden="true"></i> <span>Services</span></a></li>
+          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
         </ul>
       </nav><!-- .nav-menu -->
     </div>
   </header><!-- End Header -->
 
   <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
+  <section id="hero" class="d-flex flex-column justify-content-center align-items-center" aria-label="Introduction">
     <div class="hero-container" data-aos="fade-in">
       <h1>David K. Muchangi</h1>
-      <p>I'm <span class="typed" data-typed-items="an Electronic Engineer, a Web Developer, a Security Consultant, a Tech Consultant, a Network Specialist"></span></p>
+      <p>I'm <span class="typed" data-typed-items="a Frequency Spectrum Engineer,a Data Analyst,an AI/ML Engineer,an Electrical Engineer,a Web Developer,a Network Operations Expert"></span></p>
+      <div class="hero-cta mt-4">
+        <a href="#about" class="btn-hero-primary scrollto">Discover My Work</a>
+        <a href="#contact" class="btn-hero-secondary scrollto">Hire Me</a>
+      </div>
     </div>
   </section><!-- End Hero -->
 
   <main id="main">
 
     <!-- ======= About Section ======= -->
-    <section id="about" class="about">
+    <section id="about" class="about" aria-labelledby="about-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>About</h2>
-          <p>With a great Passion in achieving optimal results in any project, I focus on ensuring that the use of available resources is maximized to facilitate optimal production. In these resources, Time is the ultimate resource in my field of operation.</p>
+          <h2 id="about-heading">About</h2>
+          <p>Results-driven Electrical &amp; Electronic Engineer with a track record spanning frequency spectrum engineering, data analytics, AI/ML, solar energy, network operations, and web development. I turn complex technical challenges into measurable outcomes.</p>
         </div>
 
         <div class="row">
           <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
+            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="David K. Muchangi">
           </div>
 
-
           <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Electronic Engineer, Web Developer &amp; Tech Consultant</h3>
+            <h3>Frequency Spectrum Engineer &amp; Data Analyst</h3>
             <p class="fst-italic">
-              Passionate about technical computing, web development, and document preparation. I thrive under strict deadlines and take pride in delivering quality results. I enjoy sharing knowledge and empowering others with the skills to build a stronger, more connected community.
+              BSc. Electrical &amp; Electronic Engineering graduate with 7+ years of progressive experience spanning spectrum engineering, data analytics, AI/ML, solar energy commissioning, network operations, and web development. Currently serving as Frequency Spectrum Engineer at the Communication Authority of Kenya.
             </p>
             <div class="row">
               <div class="col-lg-6">
                 <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Location:</strong> <span>Ruiru, Kiambu, Kenya</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+254 723 489 194</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Qualification:</strong> <span>BSc. Electronic Engineering</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Location:</strong> <span>Westlands, Nairobi, Kenya</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Phone:</strong> <span><a href="tel:+254723489194">+254 723 489 194</a></span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Degree:</strong> <span>BSc. Electrical &amp; Electronic Engineering</span></li>
                 </ul>
               </div>
               <div class="col-lg-6">
                 <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>kiuradavis@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Availability:</strong> <span>On Demand</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Company:</strong> <span>Kilb Dynamics Ltd</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Email:</strong> <span><a href="mailto:kiuradavis@gmail.com">kiuradavis@gmail.com</a></span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Current Role:</strong> <span>Frequency Spectrum Engineer</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Employer:</strong> <span>Communication Authority of Kenya</span></li>
                 </ul>
               </div>
             </div>
             <p>
-              Combining engineering expertise with a passion for technology, I help individuals and businesses solve real-world problems. My clients' trust and satisfaction are my greatest motivation — they are the foundation on which Kilb Dynamics Ltd is being built.
+              I thrive at the intersection of engineering rigour and data-driven thinking. From planning national frequency spectrum assignments to training AI/ML models and commissioning solar power plants, I bring adaptability, precision, and leadership to every engagement.
             </p>
+            <a href="res.pdf" class="btn-download-cv" download aria-label="Download David Muchangi's CV">
+              <i class="bi bi-download" aria-hidden="true"></i>&nbsp; Download CV
+            </a>
           </div>
         </div>
 
@@ -123,45 +199,45 @@
 
 
     <!-- ======= Facts Section ======= -->
-    <section id="facts" class="facts">
+    <section id="facts" class="facts" aria-labelledby="facts-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Facts</h2>
-          <p>With an online presence of over 3 years, Many customers have been online-based especially international ones. I owe gratitude to all of these customers, whose idea of me having a portfolio where They can easily access the services in real time has been quite a boost in terms of my penetration and reaching new clients. A summary of my reachability and customer service plan is as below. Any ideas of improving this are very welcome.</p>
+          <h2 id="facts-heading">By the Numbers</h2>
+          <p>Seven years of hands-on engineering, analytics, and technology work — these numbers reflect the breadth and depth of professional engagements across Kenya and beyond.</p>
         </div>
 
         <div class="row no-gutters">
 
           <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
             <div class="count-box">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="37" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Happy Clients</strong> The Pillar of my services</p>
+              <i class="bi bi-emoji-smile" aria-hidden="true"></i>
+              <span data-purecounter-start="0" data-purecounter-end="37" data-purecounter-duration="1" class="purecounter" aria-label="37 Happy Clients"></span>
+              <p><strong>Happy Clients</strong> The pillar of my services</p>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="count-box">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="21" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Projects</strong> On-Going Projects</p>
+              <i class="bi bi-journal-richtext" aria-hidden="true"></i>
+              <span data-purecounter-start="0" data-purecounter-end="21" data-purecounter-duration="1" class="purecounter" aria-label="21 Projects Completed"></span>
+              <p><strong>Projects Completed</strong> Across engineering &amp; web</p>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
             <div class="count-box">
-              <i class="bi bi-headset"></i>
-              <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hours Of Support</strong> Responsive Customer Service</p>
+              <i class="bi bi-headset" aria-hidden="true"></i>
+              <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter" aria-label="24/7 Hours of Support"></span>
+              <p><strong>Hours of Support</strong> Responsive customer service</p>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
             <div class="count-box">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="7" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hard Workers</strong> Technically Skilled Assistants</p>
+              <i class="bi bi-people" aria-hidden="true"></i>
+              <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter" aria-label="7 Team Members"></span>
+              <p><strong>Team Members</strong> Technically skilled assistants</p>
             </div>
           </div>
 
@@ -171,56 +247,57 @@
     </section><!-- End Facts Section -->
 
     <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
+    <section id="skills" class="skills section-bg" aria-labelledby="skills-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Skills</h2>
-          <p>Summary of the Technical Skills are as Listed below.</p>
+          <h2 id="skills-heading">Skills</h2>
+          <p>A summary of my technical proficiency across web development, engineering tools, and programming languages.</p>
         </div>
 
         <div class="row skills-content">
 
           <div class="col-lg-6" data-aos="fade-up">
 
-            <div class="progress">
-              <span class="skill">HTML <i class="val">100%</i></span>
+            <div class="progress" role="progressbar" aria-label="Python skill level" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">Python &amp; Web Scraping <i class="val">88%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
-            <div class="progress">
-              <span class="skill">CSS <i class="val">90%</i></span>
+            <div class="progress" role="progressbar" aria-label="MATLAB skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">MATLAB <i class="val">85%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">75%</i></span>
+            <div class="progress" role="progressbar" aria-label="Data Analysis skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">Data Analysis &amp; Visualization <i class="val">90%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">PHP <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
-            <div class="progress">
-              <span class="skill">Python<i class="val">60%</i></span>
+            <div class="progress" role="progressbar" aria-label="HTML/CSS skill level" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">HTML / CSS <i class="val">92%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
-            <div class="progress">
-              <span class="skill">Content Development<i class="val">75%</i></span>
+            <div class="progress" role="progressbar" aria-label="PHP/MySQL skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">PHP / MySQL <i class="val">80%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress" role="progressbar" aria-label="C/C++ skill level" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">C / C++ <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
@@ -228,229 +305,291 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
 
-           
-            <div class="progress">
-              <span class="skill">Multisim<i class="val">85%</i></span>
+            <div class="progress" role="progressbar" aria-label="RF Spectrum Analysis skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">RF / Frequency Spectrum Analysis <i class="val">85%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">Matlab<i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-          
-            <div class="progress">
-              <span class="skill">C/C++<i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-      
-            <div class="progress">
-              <span class="skill">Labview<i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
 
-            <div class="progress">
-              <span class="skill">Oracle<i class="val">35%</i></span>
+            <div class="progress" role="progressbar" aria-label="GIS Mapping skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">GIS Mapping (MapInfo, Google Earth Pro, AutoCAD) <i class="val">80%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
-            <div class="progress">
-              <span class="skill">MySQL<i class="val">85%</i></span>
+
+            <div class="progress" role="progressbar" aria-label="TensorFlow AI ML skill level" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">TensorFlow / AI-ML Engineering <i class="val">72%</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
+
+            <div class="progress" role="progressbar" aria-label="Network Planning skill level" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">Network Planning &amp; Operations <i class="val">83%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress" role="progressbar" aria-label="MS Office Suite skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">MS Office Suite <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress" role="progressbar" aria-label="Network Security skill level" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill">Network Security (Fortinet NSA 1 &amp; 2) <i class="val">78%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+          </div>
         </div>
-       </div>
       </div>
     </section><!-- End Skills Section -->
 
     <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
+    <section id="resume" class="resume" aria-labelledby="resume-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Resume</h2>
-          <p>A driven Electronic Engineer and Technology Consultant with hands-on experience spanning web development, network infrastructure, computer security, and hardware maintenance. Committed to leveraging technology to solve practical, everyday challenges.</p>
+          <h2 id="resume-heading">Resume</h2>
+          <p>BSc. Electrical &amp; Electronic Engineer with 7+ years of diverse experience spanning frequency spectrum management, data analytics, AI/ML engineering, network operations, project management, and technology consultancy across Kenya and globally.</p>
         </div>
 
         <div class="row">
           <div class="col-lg-6" data-aos="fade-up">
             <h3 class="resume-title">Summary</h3>
             <div class="resume-item pb-0">
-              <h4>David K. Muchangi</h4>
-              <p><em>Results-driven Electronic Engineer and Tech Consultant with 5+ years of hands-on experience in web development, computer repairs, network infrastructure, data recovery, CCTV installation, and local tendering. Currently serving as Technical Director at Kilb Dynamics Ltd.</em></p>
+              <h4>Kiura David Muchangi</h4>
+              <p><em>Results-driven Electrical &amp; Electronic Engineer with 7+ years of experience across frequency spectrum management, data analysis, AI/ML engineering, network operations, and project management. Currently serving as Frequency Spectrum Engineer at Communication Authority of Kenya.</em></p>
               <ul>
-                <li>Kamiti Road C65, Ruiru, 01001, Kenya</li>
-                <li>+254 723 489 194</li>
-                <li>kiuradavis@gmail.com</li>
+                <li>Westlands, Nairobi, Kenya</li>
+                <li><a href="tel:+254723489194">+254 723 489 194</a></li>
+                <li><a href="mailto:kiuradavis@gmail.com">kiuradavis@gmail.com</a></li>
               </ul>
             </div>
 
             <h3 class="resume-title">Education</h3>
             <div class="resume-item">
-              <h4>BSc. Electronic Engineering</h4>
-              <h5>2014 - 2019</h5>
+              <h4>BSc. Electrical &amp; Electronic Engineering</h4>
+              <h5>2014 – 2019</h5>
               <p><em>Technical University of Mombasa, Mombasa, Kenya</em></p>
-              <p>Specialized in circuit design, embedded systems, digital electronics, signal processing, and control systems. Developed strong foundations in MATLAB, Multisim, C/C++, and LabVIEW through coursework and project work.</p>
+              <p>Specialized in circuit design, embedded systems, digital electronics, signal processing, RF systems, and control systems. Strong foundations in MATLAB, C/C++, AutoCAD, and GIS tools through coursework and final-year projects.</p>
             </div>
             <div class="resume-item">
               <h4>Kenya Certificate of Secondary Education (KCSE)</h4>
-              <h5>2010 - 2013</h5>
-              <p><em>Secondary School, Kenya</em></p>
-              <p>Strong performance in Mathematics, Physics, Chemistry, and Computer Studies — laying the groundwork for a career in engineering and technology.</p>
+              <h5>2010 – 2013</h5>
+              <p><em>Nakuru High School, Nakuru, Kenya</em></p>
+              <p>Strong performance in Mathematics, Physics, Chemistry, and Computer Studies — laying the academic foundation for a career in engineering and technology.</p>
+            </div>
+
+            <h3 class="resume-title">Certifications</h3>
+            <div class="resume-item">
+              <h4>Network Security Associate 1 &amp; 2 (NSA)</h4>
+              <p><em>Fortinet</em></p>
+              <p>Certified in network security fundamentals, threat intelligence, firewall configuration, and secure network design.</p>
+            </div>
+            <div class="resume-item">
+              <h4>Oracle Cloud Infrastructure Foundations (OCI-1)</h4>
+              <p><em>Oracle</em></p>
+              <p>Certified in core OCI concepts including compute, storage, networking, identity management, and cloud architecture principles.</p>
             </div>
           </div>
+
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <h3 class="resume-title">Professional Experience</h3>
+
             <div class="resume-item">
-              <h4>Technical Director</h4>
-              <h5>2020 - Present</h5>
-              <p><em>Kilb Dynamics Ltd, Ruiru, Kenya</em></p>
+              <h4>Frequency Spectrum Engineer (Contract)</h4>
+              <h5>Jan 2026 – Present</h5>
+              <p><em>Communication Authority of Kenya, Westlands, Nairobi</em></p>
               <ul>
-                <li>Lead technical operations including CCTV installation, biometric access control, and network planning for commercial and residential clients</li>
-                <li>Oversee web development projects, delivering end-to-end solutions from design to deployment</li>
-                <li>Manage tender document preparation for general supplies and construction industry bids</li>
-                <li>Coordinate a team of 7 technically skilled assistants across multiple concurrent projects</li>
+                <li>Monitor and analyze radio frequency spectrum usage to ensure compliance with ITU regulations and national frequency allocation plans</li>
+                <li>Conduct drive tests and site inspections using GIS tools (MapInfo, Google Earth Pro) for spectrum monitoring and interference resolution</li>
+                <li>Prepare technical reports on spectrum occupancy, interference cases, and licensing recommendations</li>
               </ul>
             </div>
+
             <div class="resume-item">
-              <h4>IT &amp; Electronics Technician</h4>
-              <h5>2018 - 2020</h5>
-              <p><em>Independent Practice, Mombasa &amp; Ruiru, Kenya</em></p>
+              <h4>AI/ML Engineer</h4>
+              <h5>Sept 2025 – Dec 2025</h5>
+              <p><em>Telus International, Remote</em></p>
               <ul>
-                <li>Established and ran a campus-based computer repair center serving students and staff</li>
-                <li>Provided on-call technical support covering cooling systems, air conditioning units, and general electrical appliances</li>
-                <li>Delivered data recovery, forensic analysis, and secure data shredding services</li>
-                <li>Developed custom inventory management tools and academic content for STEM tutoring platforms</li>
+                <li>Annotated and evaluated AI/ML training datasets to improve model accuracy and performance</li>
+                <li>Performed quality assurance on labelled data for natural language processing and computer vision pipelines</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Assistant Project Manager</h4>
+              <h5>Nov 2024 – Feb 2025</h5>
+              <p><em>Spenomatic Group (Kim Fay Solar, Tatu City), Nairobi</em></p>
+              <ul>
+                <li>Coordinated solar installation projects at Tatu City, overseeing timelines, procurement, and on-site teams</li>
+                <li>Liaised with engineers, contractors, and clients to ensure project delivery within scope and budget</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Mobile App Support Technician</h4>
+              <h5>Jan 2024 – Aug 2024</h5>
+              <p><em>Nuclavis Technologies, Nairobi</em></p>
+              <ul>
+                <li>Provided technical support and troubleshooting for mobile application users across multiple platforms</li>
+                <li>Documented bugs, escalated complex issues, and coordinated with the development team for rapid resolution</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Data Analyst – Web Scraping</h4>
+              <h5>Mar 2022 – Jan 2026</h5>
+              <p><em>Cloud Factory Kenya, Nairobi</em></p>
+              <ul>
+                <li>Extracted, cleaned, and structured large datasets from web sources using Python (BeautifulSoup, Scrapy, Selenium)</li>
+                <li>Built automated scraping pipelines and delivered structured data outputs for client analytics platforms</li>
+                <li>Maintained data quality standards and documentation for reproducibility</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Network Operations Intern</h4>
+              <h5>Jun 2019 – Dec 2019</h5>
+              <p><em>Alan Dick &amp; Co. East Africa, Nairobi</em></p>
+              <ul>
+                <li>Assisted in the installation, maintenance, and fault diagnosis of telecommunications infrastructure across East Africa</li>
+                <li>Supported network planning activities, site surveys, and antenna alignment tasks</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Engineering Intern</h4>
+              <h5>Jun 2016 – Sep 2017</h5>
+              <p><em>Kamburu-Kiambere Power Station, Embu, Kenya (Kenya Electricity Generating Co. — KenGen)</em></p>
+              <ul>
+                <li>Gained hands-on experience in hydro-power generation, electrical switchgear operation, and control systems maintenance</li>
+                <li>Assisted in routine inspection and maintenance of turbines, generators, and protection systems</li>
               </ul>
             </div>
           </div>
-        </div>
         </div>
 
       </div>
-    </section><!-- End Resume Section  Add :Later-->
+    </section><!-- End Resume Section -->
 
 
     <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
+    <section id="portfolio" class="portfolio section-bg" aria-labelledby="portfolio-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Projects</h2>
-          <p>Various Projects that have been done in the Past are Listed as follows;-</p>
+          <h2 id="portfolio-heading">Projects</h2>
+          <p>A selection of projects spanning web applications, data analysis, and consultancy work. Click any project to view details.</p>
         </div>
 
         <div class="row" data-aos="fade-up">
           <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">Web Applications</li>
-              <li data-filter=".filter-card">Tendering</li>
-              <li data-filter=".filter-web">Data Analysis</li>
+            <ul id="portfolio-flters" role="tablist" aria-label="Project category filters">
+              <li data-filter="*" class="filter-active" role="tab" tabindex="0">All</li>
+              <li data-filter=".filter-app" role="tab" tabindex="0">Web Applications</li>
+              <li data-filter=".filter-card" role="tab" tabindex="0">Tendering</li>
+              <li data-filter=".filter-web" role="tab" tabindex="0">Data Analysis</li>
             </ul>
           </div>
         </div>
-
-// Details
 
         <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="JoRac Hotel Website Project">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="JoRac Hotel Website"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="Data Analysis Project">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-1.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Data Analysis Dashboard"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-1.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="Inventory Management System">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-2.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Inventory Management System"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-2.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="Tender Documentation Project">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-3.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Tender Documentation"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-3.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="Network Planning Analysis">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 2"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-4.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Network Planning Analysis"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-4.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="CCTV System Design">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-5.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="CCTV System Design"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-5.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="Construction Tender Bid">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 1"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-6.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Construction Tender Bid"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-6.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="General Supplies Tender">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Card 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-7.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="General Supplies Tender"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-7.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
+              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="STEM Content Platform">
               <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-8.html" title="More Details"><i class="bx bx-link"></i></a>
+                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="STEM Content Platform"><i class="bx bx-plus" aria-hidden="true"></i><span class="visually-hidden">View image</span></a>
+                <a href="portfolio-details-1.html" title="Project Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">View details</span></a>
               </div>
             </div>
           </div>
@@ -461,93 +600,68 @@
     </section><!-- End Portfolio Section -->
 
 
-<!-- ======= Services Section ======= -->
-    <section id="services" class="services">
+    <!-- ======= Services Section ======= -->
+    <section id="services" class="services" aria-labelledby="services-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Services</h2>
-          <p>With the wide Range of skills that I have gained throughout my existence, Some of the major services that I offer are highlighted below. Other services are provided on customer request</p>
+          <h2 id="services-heading">Services</h2>
+          <p>With a wide range of skills acquired through academic study and hands-on practice, below are the core services I offer. Additional services are available on request.</p>
         </div>
 
         <div class="row">
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-            <div class="icon"><i class="bi bi-briefcase"></i></div>
-            <h4 class="title"><a href="">Equipment Maintenance</a></h4>
-            <p class="description">With a Background in Electronic Engineering, this has been my most enjoyable service to provide to my clientele. As many of my customers from 2018 have been residents of Mombasa, working as the on-call Technician has been among my most satisfying role. The service covers the Cooling fans, Aircons, water pumps and general electrical appliances.</p>
+            <div class="icon"><i class="bi bi-briefcase" aria-hidden="true"></i></div>
+            <h4 class="title">Equipment Maintenance</h4>
+            <p class="description">Drawing on my background in Electronic Engineering, I provide on-call maintenance for cooling fans, air conditioners, water pumps, and general electrical appliances. Serving clients since 2018 with high satisfaction and fast turnaround.</p>
           </div>
+
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon"><i class="bi bi-card-checklist"></i></div>
-            <h4 class="title"><a href="">Computer Repairs</a></h4>
-            <p class="description">A skill gained out of the pity I had on students who would spend over $25 to get their computers being repaired, but within a week the same computer needed a re-touch, I opened up a repair station and acomputer wellness center at the Campus. As the students referred many of their friends to my place, I had to up my game and currently I run the repairs on-the-fly. I left the start up at Mombasa in the hands of my Fellow Assistant. I am Currently based in Ruiru, Kiambu.</p>
+            <div class="icon"><i class="bi bi-card-checklist" aria-hidden="true"></i></div>
+            <h4 class="title">Computer Repairs</h4>
+            <p class="description">I run a professional computer repair and wellness service, diagnosing and fixing hardware, software, and operating system issues. Currently based in Ruiru, Kiambu — with a sister operation in Mombasa run by a trusted assistant.</p>
           </div>
+
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon"><i class="bi bi-bar-chart"></i></div>
-            <h4 class="title"><a href="">Data Recovery and Shredding</a></h4>
-            <p class="description">I do not believe data is lost until I check the Hard Disk. My main goal is to make peoples data retrievable and usable with the help of my computer forensics skills. As long as you got the hard disk, try my services and hopefully you will have your data in place. No more worries. Additionally, when customers want to shred all the data in their hard disks, I help with that too.</p>
+            <div class="icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></div>
+            <h4 class="title">Data Recovery &amp; Shredding</h4>
+            <p class="description">I believe no data is truly lost until the drive is examined. Using computer forensics techniques, I recover files from damaged or corrupted hard disks. I also offer certified data shredding for clients requiring secure disposal of sensitive information.</p>
           </div>
+
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon"><i class="bi bi-binoculars"></i></div>
-            <h4 class="title"><a href="">Network Planning and Cabling</a></h4>
-            <p class="description">To plan wifi and LAN Coverage for your office or home requirements, you need to consult with the best. The deliverables are superb and in case you need the Layout diiagrams, you get them as part of the package. I usually do planning for Wireless Coverage, and LAN. You should be able to get the internet working within 6 hours of initial Engagement.</p>
+            <div class="icon"><i class="bi bi-binoculars" aria-hidden="true"></i></div>
+            <h4 class="title">Network Planning &amp; Cabling</h4>
+            <p class="description">I design and implement Wi-Fi and LAN coverage solutions for homes and offices. Each engagement includes network layout diagrams and full configuration. Most clients are connected and operational within 6 hours of initial engagement.</p>
           </div>
+
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon"><i class="bi bi-brightness-high"></i></div>
-            <h4 class="title"><a href="">Computer Security Expert</a></h4>
-            <p class="description">As the world is enjoying the digital convenience, the black hat guys are bound to reap big from the people and corporations who are not careful on the net. I look for Vulnerabilities at the user level, hunt them down and ensure the malwares do not render your computer useless. I also do forensics to assess the number of open places that people can access your computers.</p>
+            <div class="icon"><i class="bi bi-brightness-high" aria-hidden="true"></i></div>
+            <h4 class="title">Computer Security</h4>
+            <p class="description">I audit systems for vulnerabilities, detect and remove malware, and conduct forensic assessments to identify unauthorized access points. As cyber threats grow, I help individuals and businesses stay one step ahead of bad actors.</p>
           </div>
+
           <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
-            <h4 class="title"><a href="">Consultancy &amp; Local Tendering</a></h4>
-            <p class="description">In  case you need a hand in preparing Tender documents for your company, I got you. Tenders Ranging from the Privileged (Youth, PLWD, Women) and Generals tenders both in the General Supplies and Constructions Industry. 
-
-       <!--     <h5 class="services">Specifics</h5>
-            <li>Company Registration</li>
-            <li>NCA Registration/Licensing</li>
-            <li>Document Preparation</li>
-            <li>Preparation of Bill of Quantities</li>
-            <li>Company Profile Preparation</li> -->
-          </p>
+            <div class="icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div>
+            <h4 class="title">Consultancy &amp; Local Tendering</h4>
+            <p class="description">I assist companies in preparing professional tender documents for youth, women, PLWD, and open tenders in both general supplies and the construction industry — including company registration, NCA licensing, bill of quantities, and company profiles.</p>
           </div>
 
-            <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-camera-video"></i></div>
-            <h4 class="title"><a href="">CCTV Installation</a></h4>
-            <p class="description">Being the current Technical director at Kilb Dynamics Ltd, I also specialize in installing video Surveillance Systems, Biometric Systems for access control and an ambassador of adoption of Technology as a means to solve much of the problems that we experience as well as create as humans. 
-
-       <!--     <h5 class="services">Specifics</h5>
-            <li>Company Registration</li>
-            <li>NCA Registration/Licensing</li>
-            <li>Document Preparation</li>
-            <li>Preparation of Bill of Quantities</li>
-            <li>Company Profile Preparation</li> -->
-          </p>
+          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon"><i class="bi bi-camera-video" aria-hidden="true"></i></div>
+            <h4 class="title">CCTV &amp; Access Control</h4>
+            <p class="description">As Technical Director at Kilb Dynamics Ltd, I specialize in installing video surveillance systems, IP cameras, biometric access control systems, and smart security integrations for residential and commercial properties.</p>
           </div>
 
-            <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-pencil-square"></i></div>
-            <h4 class="title"><a href="">Content Creation &amp; Tutoring</a></h4>
-            <p class="description">With the advances in technology, I have been offering content creation for Institutions that want to make a great impact to the society. Among these are takelessons.com and sweetstudy.com. If you may need academic tuition in the fields of Science, Technology, Engineering and Mathematics (STEM)- You know where to call.
-       <!--     <h5 class="services">Specifics</h5>
-            <li>Company Registration</li>
-            <li>NCA Registration/Licensing</li>
-            <li>Document Preparation</li>
-            <li>Preparation of Bill of Quantities</li>
-            <li>Company Profile Preparation</li> -->
-          </p>
+          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></div>
+            <h4 class="title">Content Creation &amp; STEM Tutoring</h4>
+            <p class="description">I create high-quality academic content for institutions and online platforms, including TakeLessons.com and SweetStudy.com. I offer tutoring in Science, Technology, Engineering, and Mathematics (STEM) for all levels.</p>
           </div>
 
-            <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-cpu"></i></div>
-            <h4 class="title"><a href="">Supply &amp; Testing of Electronics</a></h4>
-            <p class="description">With a great need for quality deliveries to my clients, I offer testing devices prior to shipping to ensure that they are at their optimal performance. I strongly advise to always seek a second opinion and test electronics before shipping them home. Both new and Second end Computers, Accessories, Television sets, Printers, among others can be very frustrating to buy on Jumia, only to find out that they were near their final states before being thrown away.
-       <!--     <h5 class="services">Specifics</h5>
-            <li>Company Registration</li>
-            <li>NCA Registration/Licensing</li>
-            <li>Document Preparation</li>
-            <li>Preparation of Bill of Quantities</li>
-            <li>Company Profile Preparation</li> -->
-          </p>
+          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+            <h4 class="title">Electronics Supply &amp; Testing</h4>
+            <p class="description">I source, test, and supply computers, accessories, printers, TVs, and other electronics — both new and second-hand — before delivery. Avoid the frustration of buying faulty devices online; I verify performance before they reach your hands.</p>
           </div>
         </div>
 
@@ -555,104 +669,96 @@
     </section><!-- End Services Section -->
 
     <!-- ======= Testimonials Section ======= -->
-    <section id="testimonials" class="testimonials section-bg">
+    <section id="testimonials" class="testimonials section-bg" aria-labelledby="testimonials-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Testimonials</h2>
-          <p>Quality Documents, clean and very competitive at the bidding stage. I would recommend anyone starting out venturing in tenderpreneurship to consult with David. Documents are prepared, filled and organised in a professional way. The only thing that would make you not get the tender is if you bid at unrealistic market prices. He gives bonus and discounts too.</p>
+          <h2 id="testimonials-heading">What Clients Say</h2>
+          <p>Real feedback from real clients — the best measure of work well done.</p>
         </div>
 
         <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
           <div class="swiper-wrapper">
 
             <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up">
+              <div class="testimonial-item">
                 <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Oh my God, He repaired my daughter's computer and gave  a 3 month warranty. Saved me almost 30k which I had budgeted to acquire a new computer in case Lilian's computer would prove unusable. He is far better than the guys in town. I wish he had a stall in town!! Thank you.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                  <i class="bx bxs-quote-alt-left quote-icon-left" aria-hidden="true"></i>
+                  He repaired my daughter's computer and gave a 3-month warranty — saving me almost 30K that I had budgeted for a new machine. He is far better than any shop in town. I wish he had a walk-in stall. Thank you!
+                  <i class="bx bxs-quote-alt-right quote-icon-right" aria-hidden="true"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
+                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="Samson Ketukei – CEO &amp; Founder">
                 <h3>Samson Ketukei</h3>
-                <h4>Ceo &amp; Founder</h4>
+                <h4>CEO &amp; Founder</h4>
               </div>
             </div><!-- End testimonial item -->
 
             <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="testimonial-item">
                 <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  My laptop was creating numerous shortcuts in all the folders available. He diagnosed, sent the quotation, and within 2 hours we met and he worked out the mess- I have no idea what he did. I have not had an issue since then and it is almost 2 years. He definitely needs a reward from me.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                  <i class="bx bxs-quote-alt-left quote-icon-left" aria-hidden="true"></i>
+                  My laptop was creating shortcuts in every folder. He diagnosed it, sent a quotation, and within 2 hours the problem was completely resolved. That was nearly 2 years ago — zero issues since. He definitely deserves recognition.
+                  <i class="bx bxs-quote-alt-right quote-icon-right" aria-hidden="true"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
+                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="Linet King'ori – Designer">
                 <h3>Linet King'ori</h3>
                 <h4>Designer</h4>
               </div>
             </div><!-- End testimonial item -->
 
             <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="testimonial-item">
                 <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  I entrusted David with creating an easy to use inventory sheet that could monitor the movement of materials in my store. I guess he is the cheapest, yet very competent.
-
-
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                  <i class="bx bxs-quote-alt-left quote-icon-left" aria-hidden="true"></i>
+                  I entrusted David with creating a custom inventory sheet to track material movement in my store. He delivered exactly what I needed, quickly, and at an excellent price. Cheapest yet most competent professional I've worked with.
+                  <i class="bx bxs-quote-alt-right quote-icon-right" aria-hidden="true"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
+                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="Elizabeth Kaindi – Store Owner">
                 <h3>Elizabeth Kaindi</h3>
                 <h4>Store Owner</h4>
               </div>
             </div><!-- End testimonial item -->
 
             <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="testimonial-item">
                 <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                    OMG, he created a resume that got noticed easily by the upwork hiring guys. I think he posesses the touch to create quality products for his customers.
-
-
-
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                  <i class="bx bxs-quote-alt-left quote-icon-left" aria-hidden="true"></i>
+                  He crafted a resume that immediately caught the attention of Upwork hiring managers. His work is polished and professional. He truly has the touch to create quality products for his clients.
+                  <i class="bx bxs-quote-alt-right quote-icon-right" aria-hidden="true"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
+                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="Eric Onege – Tech Freelancer">
                 <h3>Eric Onege</h3>
                 <h4>Tech Freelancer</h4>
               </div>
             </div><!-- End testimonial item -->
 
             <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="400">
+              <div class="testimonial-item">
                 <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Best at advises, helps without asking for money. I never knew such good people existed.
-
-
-                  
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                  <i class="bx bxs-quote-alt-left quote-icon-left" aria-hidden="true"></i>
+                  Best at giving advice — genuinely helpful without always asking for payment. I never knew professionals like this still existed. Highly recommended.
+                  <i class="bx bxs-quote-alt-right quote-icon-right" aria-hidden="true"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
+                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="Victory Asibiko – Entrepreneur">
                 <h3>Victory Asibiko</h3>
                 <h4>Entrepreneur</h4>
               </div>
             </div><!-- End testimonial item -->
 
           </div>
-          <div class="swiper-pagination"></div>
+          <div class="swiper-pagination" role="tablist" aria-label="Testimonial pagination"></div>
         </div>
 
       </div>
     </section><!-- End Testimonials Section -->
 
-<!-- ======= Contact Section ========================================== -->
-    <section id="contact" class="contact">
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
       <div class="container">
 
         <div class="section-title">
-          <h2>Contact</h2>
-          <p>For any Services, I am available on the following addresses. For Computer Repairs Services, I have an outlet and collection outlet at Ruiru Town, We can arrange for all that.</p>
+          <h2 id="contact-heading">Contact</h2>
+          <p>Available for projects, consultations, and service bookings. Based in Westlands, Nairobi — reach out via email, phone, or the form and I'll respond within 24 hours.</p>
         </div>
 
         <div class="row" data-aos="fade-in">
@@ -660,105 +766,112 @@
           <div class="col-lg-5 d-flex align-items-stretch">
             <div class="info">
               <div class="address">
-                <i class="bi bi-geo-alt"></i>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
                 <h4>Location:</h4>
-                <p> Kamiti Road C65, Ruiru, 01001, Kenya</p>
+                <p>Westlands, Nairobi, 00100, Kenya</p>
               </div>
 
               <div class="email">
-                <i class="bi bi-envelope"></i>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
                 <h4>Email:</h4>
-                <p>kiuradavis@gmail.com</p>
-                <p>kilbdynamicsltd@gmail.com</p>
+                <p><a href="mailto:kiuradavis@gmail.com">kiuradavis@gmail.com</a></p>
+                <p><a href="mailto:kilbdynamicsltd@gmail.com">kilbdynamicsltd@gmail.com</a></p>
               </div>
 
               <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+254 723 489 194</p>
+                <i class="bi bi-phone" aria-hidden="true"></i>
+                <h4>Call / WhatsApp:</h4>
+                <p><a href="tel:+254723489194">+254 723 489 194</a></p>
               </div>
-            <!-- MAP -->
-              <iframe src="https://maps.google.com/maps?q=Kamiti+Road,+Ruiru,+Kenya&t=&z=14&ie=UTF8&iwloc=&output=embed" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
-            </div>
 
+              <iframe
+                src="https://maps.google.com/maps?q=Westlands,+Nairobi,+Kenya&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                frameborder="0"
+                style="border:0; width: 100%; height: 290px; margin-top: 20px;"
+                allowfullscreen
+                loading="lazy"
+                title="David K. Muchangi location – Westlands, Nairobi on Google Maps"
+                aria-label="Google Maps showing Westlands, Nairobi, Kenya">
+              </iframe>
+            </div>
           </div>
 
-<!-- Contact Form to post to database -->
+          <!-- Contact Form -->
+          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
+            <form action="forms/contact.php" method="post" class="php-email-form" id="contactForm" novalidate>
+              <h3>Book a Service</h3>
+              <p class="text-muted mb-4">Fill in your details and I'll get back to you within 24 hours.</p>
 
-         <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-
-                    <form action="" method="post">
-                      <h3>To book my services, Please Send a message below</h3>
-                      <div class="row">
-                        <div class="form-group col-md-6">
-                          <label for="fname">First Name</label>
-                          <input type="text" id="fname" name="fname" class="form-control"placeholder="" required>
-                        </div>
-                          <div class="form-group col-md-6">
-                          <label for="lname">Last Name</label>
-                          <input type="text" id="lname" name="lname" class="form-control"placeholder="" required>
-                        </div>
-                        <br><br>
-                        <div class="form-group col-md-6">
-                          <label for="email">Email</label>
-                          <input type="text" id="email" name="email" class="form-control"placeholder="" required>
-                       </div>
-
-                        <div class="form-group col-md-6">
-                          <label for="contact">Contact</label>
-                          <input type="text" id="contact" name="contact" class="form-control"placeholder="" required>
-                       </div>                 
-
-                     </div>
-
-                     <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" class="form-control"   placeholder="" required>
-                      </div>
-                      <br>
-                      <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" rows="10" name="message" placeholder="Write something.." style="height:200px" class="form-control"></textarea>
-                      </div>
-                      <br>
-
-                      <div class="text-center" style="padding-top: 40px, background-color : aliceblue, border-radius:0.25px;"> 
-                        <!--<button type="submit">Send Message</button> -->
-
-                        <input type="submit" name="submit" value="Submit">
-                      </div>
-                      </div>
-
-                     <!--/ //Deleted code -->
-                    
-                    </form>
+              <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                  <label for="fname">First Name <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input type="text" id="fname" name="fname" class="form-control" placeholder="John" required autocomplete="given-name">
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                  <label for="lname">Last Name <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input type="text" id="lname" name="lname" class="form-control" placeholder="Doe" required autocomplete="family-name">
+                </div>
               </div>
+
+              <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                  <label for="email">Email <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                  <label for="contact">Phone / WhatsApp</label>
+                  <input type="tel" id="contact" name="contact" class="form-control" placeholder="+254 7XX XXX XXX" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="subject">Subject <span class="text-danger" aria-hidden="true">*</span></label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Computer Repair, CCTV Installation…" required>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="message">Message <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea id="message" rows="6" name="message" placeholder="Describe your request or project…" class="form-control" required></textarea>
+              </div>
+
+              <div class="my-3">
+                <div class="loading" aria-live="polite">Sending…</div>
+                <div class="error-message" role="alert" aria-live="assertive"></div>
+                <div class="sent-message" role="status" aria-live="polite">Your message has been sent. Thank you!</div>
+              </div>
+
+              <div class="text-center">
+                <button type="submit" class="btn-submit">
+                  <i class="bi bi-send" aria-hidden="true"></i>&nbsp; Send Message
+                </button>
+              </div>
+            </form>
+          </div>
 
         </div>
 
       </div>
     </section><!-- End Contact Section -->
 
-
-<!-- =============================== --
-
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer">
+  <footer id="footer" role="contentinfo">
     <div class="container">
-      <div class="credits"> 
-       <!-- <p>All Rights Reserved  <script>document.write(new Date().getFullYear())</script></p> -->
-        Designed by <a href="https://wankilb.com/">WanKilb Software Solutions</a>
-      </div>
-<br>
-      <div class="copyright"> 
-        <p>All Rights Reserved  <script>document.write(new Date().getFullYear())</script></p>
+      <div class="footer-inner">
+        <div class="credits">
+          Designed &amp; Developed by <a href="https://wankilb.com/" target="_blank" rel="noopener noreferrer">WanKilb Software Solutions</a>
+        </div>
+        <div class="copyright">
+          &copy; <script>document.write(new Date().getFullYear());</script> <strong>David K. Muchangi</strong>. All Rights Reserved.
+        </div>
       </div>
     </div>
-  </footer><!-- End  Footer -->
+  </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top">
+    <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+  </a>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/aos/aos.js"></script>
@@ -771,19 +884,13 @@
   <script src="assets/vendor/typed.js/typed.min.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
 
-  <!-- Template Main JS File -->
+  <!-- Main JS -->
   <script src="assets/js/main.js"></script>
 
-<!-- Messaging API -->
-
+  <!-- Elfsight Chat Widget -->
   <script src="https://apps.elfsight.com/p/platform.js" defer></script>
-    <div class="elfsight-app-6dc734e7-e24e-446b-9659-8be9e0b1bcb2"></div>
+  <div class="elfsight-app-6dc734e7-e24e-446b-9659-8be9e0b1bcb2" aria-label="Live chat widget"></div>
 
 </body>
 
 </html>
-
-
-
-
-<!-- END OF CODE -----------------
