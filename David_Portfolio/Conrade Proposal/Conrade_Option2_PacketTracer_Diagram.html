@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Conrade CCTV — Packet Tracer Grade Topology &amp; Wiring Diagram (Option 2)</title>
+<style>
+  :root {
+    --navy: #0F2340;
+    --pt-bar: #E7EDF3;
+    --pt-border: #BCC8D6;
+    --accent: #0B5394;
+    --green: #1E6F3F;
+    --amber: #B45309;
+    --red: #B91C1C;
+    --text: #1E293B;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    background: #D8E0E8;
+    color: var(--text);
+    padding: 12px;
+  }
+  .app {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15, 35, 64, 0.16);
+  }
+  /* Packet Tracer style top title bar */
+  .titlebar {
+    background: linear-gradient(90deg, #0F2340 0%, #1B436E 65%, #1E6F3F 100%);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .titlebar h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+  .titlebar .sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+  .titlebar .tag {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* Toolbar */
+  .toolbar {
+    background: var(--pt-bar);
+    border-bottom: 1px solid var(--pt-border);
+    padding: 7px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: #FFFFFF;
+    border: 1px solid #94A3B8;
+    color: var(--navy);
+    padding: 5px 11px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn:hover { background: #E2ECF7; border-color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary:hover { background: #165630; }
+  /* Canvas */
+  .canvas-wrap {
+    position: relative;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--pt-border);
+  }
+  .canvas-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .pt-node { cursor: pointer; transition: filter 0.12s; }
+  .pt-node:hover { filter: drop-shadow(0 0 6px rgba(11, 83, 148, 0.45)); }
+  .pt-link { cursor: pointer; }
+  .pt-link:hover { stroke-width: 3.6; }
+  .dimmed { opacity: 0.18; }
+  /* Inspector bar */
+  .inspector {
+    background: #F1F5F9;
+    border-bottom: 1px solid var(--pt-border);
+    padding: 7px 16px;
+    font-size: 11.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 34px;
+  }
+  .inspector strong { color: var(--navy); }
+  .inspector .hint { color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+  /* Lower engineering panels */
+  .panels {
+    padding: 14px 16px 16px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 14px;
+    background: #F8FAFC;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .card-hd {
+    background: #1B365D;
+    color: #FFFFFF;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+  .card-hd.green { background: #1E6F3F; }
+  .card-bd { padding: 9px 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+  th, td {
+    border-bottom: 1px solid #E2E8F0;
+    padding: 4.5px 6px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th { background: #EEF2F7; color: var(--navy); font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10px;
+    color: #0F2340;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .p-2w { background: #DDEBF7; color: #0B5394; }
+  .p-mic { background: #FEF3C7; color: #92400E; }
+  .p-lan { background: #DCFCE7; color: #166534; }
+  .p-sp { background: #E5E7EB; color: #4B5563; }
+  /* PoE budget bar */
+  .budget-wrap { margin-bottom: 10px; }
+  .budget-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .budget-bar {
+    height: 16px;
+    background: #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid #CBD5E1;
+  }
+  .seg-c1 { background: #0B5394; }
+  .seg-c2 { background: #2563EB; }
+  .seg-c3 { background: #D97706; }
+  .seg-c4 { background: #F59E0B; }
+  .budget-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  /* Legend strip */
+  .legend-strip {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 10.5px;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-line { width: 28px; height: 0; border-top: 2.5px solid #000; }
+  .status-tri {
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 9px solid #16A34A;
+    display: inline-block;
+  }
+  .footer {
+    background: #E7EDF3;
+    border-top: 1px solid var(--pt-border);
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  @page { size: A4 landscape; margin: 6mm; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .app { border: none; box-shadow: none; border-radius: 0; max-width: 100%; }
+    .toolbar, .inspector .hint { display: none; }
+    .panels { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div>
+      <h1>CONRADE CCTV — LOGICAL &amp; PHYSICAL PoE TOPOLOGY (PACKET TRACER GRADE)</h1>
+      <div class="sub">Option 2: Balanced Native PoE Hybrid &bull; 2 &times; DH-P3D-3F-PV-P (6MP Dual, Two-Way) + 2 &times; DH-IPC-HDW1431T1-A (4MP, Mic) &bull; DHI-NVR1108HS-8P-S3/H</div>
+    </div>
+    <div class="tag">REV 2.0 &bull; 802.3af/at &bull; T568B</div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="btn-group">
+      <button class="btn active" id="btnAll" onclick="setLayer('all')">All Layers</button>
+      <button class="btn" id="btnNet" onclick="setLayer('net')">PoE / Network Only</button>
+      <button class="btn" id="btnPwr" onclick="setLayer('pwr')">Power &amp; UPS Only</button>
+      <button class="btn active" id="btnGrid" onclick="toggleGrid()">Grid: ON</button>
+      <button class="btn active" id="btnIp" onclick="toggleLabels()">IP / Port Labels: ON</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn" onclick="downloadSvg()">Download SVG</button>
+      <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- Main Packet Tracer Canvas -->
+  <div class="canvas-wrap">
+    <svg id="ptCanvas" viewBox="0 0 1240 575" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">
+      <defs>
+        <pattern id="minorGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EDF2F7" stroke-width="0.9"/>
+        </pattern>
+        <pattern id="majorGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+          <rect width="100" height="100" fill="url(#minorGrid)"/>
+          <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#DCE4EE" stroke-width="1.2"/>
+        </pattern>
+        <linearGradient id="nvrGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B3E56"/>
+          <stop offset="100%" stop-color="#132238"/>
+        </linearGradient>
+        <linearGradient id="rtrGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82B8"/>
+          <stop offset="100%" stop-color="#1E4E79"/>
+        </linearGradient>
+        <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.14"/>
+        </filter>
+      </defs>
+
+      <!-- Canvas Background -->
+      <rect width="1240" height="575" fill="#FFFFFF"/>
+      <rect id="gridRect" width="1240" height="575" fill="url(#majorGrid)"/>
+
+      <!-- LOGICAL SUBNET / SECURITY ZONES -->
+      <!-- Zone 1: Isolated PoE Camera Subnet -->
+      <g class="layer-net">
+        <rect x="18" y="20" width="820" height="398" rx="12" fill="#EFF6FF" fill-opacity="0.52" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="7,5"/>
+        <rect x="30" y="10" width="405" height="22" rx="4" fill="#1D4ED8"/>
+        <text x="40" y="25" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">ISOLATED PoE CAMERA SUBNET &bull; 10.1.1.0/24 (VLAN NVR-INT)</text>
+        <rect x="440" y="10" width="320" height="22" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/>
+        <text x="449" y="25" font-size="9.2" font-weight="600" fill="#1E40AF">Auto-managed by NVR 8-port PoE switch &bull; 72W budget</text>
+
+        <!-- Outdoor physical wall divider -->
+        <line x1="292" y1="36" x2="292" y2="412" stroke="#64748B" stroke-width="2" stroke-dasharray="10,5"/>
+        <rect x="256" y="392" width="72" height="17" rx="3" fill="#475569"/>
+        <text x="292" y="404" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">EXT. WALL</text>
+        <text x="155" y="408" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A" opacity="0.75">OUTDOOR (IP66 / IP67)</text>
+        <text x="560" y="408" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A" opacity="0.75">INDOOR CABINET / RACK</text>
+      </g>
+
+      <!-- Zone 2: Home LAN / Internet Uplink -->
+      <g class="layer-net">
+        <rect x="854" y="20" width="368" height="398" rx="12" fill="#ECFDF5" fill-opacity="0.58" stroke="#10B981" stroke-width="1.5" stroke-dasharray="7,5"/>
+        <rect x="866" y="10" width="320" height="22" rx="4" fill="#15803D"/>
+        <text x="876" y="25" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">HOME LAN &amp; WAN UPLINK &bull; 192.168.1.0/24</text>
+      </g>
+
+      <!-- Zone 3: Power & Backup Domain -->
+      <g class="layer-pwr">
+        <rect x="18" y="434" width="1204" height="122" rx="10" fill="#FEF2F2" fill-opacity="0.68" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="7,5"/>
+        <rect x="30" y="424" width="360" height="20" rx="4" fill="#B91C1C"/>
+        <text x="40" y="438" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">POWER &amp; BACKUP DOMAIN &bull; 230V AC &rarr; SURGE &rarr; 650VA UPS</text>
+        <rect x="396" y="424" width="440" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/>
+        <text x="405" y="438" font-size="9" font-weight="600" fill="#991B1B">Est. total UPS load: ~63 W peak (NVR 10W + HDD 6W + 4 Cams 37.2W + Router 10W)</text>
+      </g>
+
+      <!-- ===================== CABLES / LINKS (DRAWN UNDER NODES) ===================== -->
+      <!-- PoE Camera Cat6 Links (Copper Straight-Through T568B) -->
+      <g class="layer-net">
+        <!-- CAM1 -> JB1 -> NVR PoE1 -->
+        <path class="pt-link" data-info="Link 1: CAM1 (eth0) &harr; IP66 Box #1 &harr; NVR (PoE1) | Copper Straight-Through Cat6 Pure Copper (T568B) | Max 100 m | 802.3af/at PoE 11.1 W max + Video + Two-Way Audio"
+              d="M 192 92 L 325 92 L 325 112 C 325 128, 342 128, 342 110 L 342 92 L 456 92 L 456 135 L 548 135"
+              fill="none" stroke="#0B5394" stroke-width="2.7" stroke-linejoin="round"/>
+        <!-- CAM2 -> JB2 -> NVR PoE2 -->
+        <path class="pt-link" data-info="Link 2: CAM2 (eth0) &harr; IP66 Box #2 &harr; NVR (PoE2) | Copper Straight-Through Cat6 Pure Copper (T568B) | Max 100 m | 802.3af/at PoE 11.1 W max + Video + Two-Way Audio"
+              d="M 192 178 L 325 178 L 325 198 C 325 214, 342 214, 342 196 L 342 178 L 446 178 L 446 164 L 548 164"
+              fill="none" stroke="#0B5394" stroke-width="2.7" stroke-linejoin="round"/>
+        <!-- CAM3 -> JB3 -> NVR PoE3 -->
+        <path class="pt-link" data-info="Link 3: CAM3 (eth0) &harr; IP66 Box #3 &harr; NVR (PoE3) | Copper Straight-Through Cat6 Pure Copper (T568B) | Max 100 m | 802.3af PoE 7.5 W max + Video + One-Way Mic"
+              d="M 192 264 L 325 264 L 325 284 C 325 300, 342 300, 342 282 L 342 264 L 446 264 L 446 193 L 548 193"
+              fill="none" stroke="#B45309" stroke-width="2.7" stroke-linejoin="round"/>
+        <!-- CAM4 -> JB4 -> NVR PoE4 -->
+        <path class="pt-link" data-info="Link 4: CAM4 (eth0) &harr; IP66 Box #4 &harr; NVR (PoE4) | Copper Straight-Through Cat6 Pure Copper (T568B) | Max 100 m | 802.3af PoE 7.5 W max + Video + One-Way Mic"
+              d="M 192 350 L 325 350 L 325 370 C 325 386, 342 386, 342 368 L 342 350 L 456 350 L 456 222 L 548 222"
+              fill="none" stroke="#B45309" stroke-width="2.7" stroke-linejoin="round"/>
+
+        <!-- Drip loop callout tag -->
+        <g class="pt-label">
+          <rect x="303" y="38" width="60" height="17" rx="3" fill="#FFF7ED" stroke="#F59E0B" stroke-width="0.9"/>
+          <text x="333" y="50" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400E">DRIP LOOPS</text>
+        </g>
+
+        <!-- Conduit sleeve bracket around indoor vertical bundle -->
+        <rect x="438" y="128" width="26" height="106" rx="4" fill="#CBD5E1" fill-opacity="0.35" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="433" y="109" width="36" height="19" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+        <text x="451" y="117" text-anchor="middle" font-size="7.2" font-weight="700" fill="#334155">20mm</text>
+        <text x="451" y="125" text-anchor="middle" font-size="6.8" fill="#475569">PVC</text>
+
+        <!-- NVR SATA0 <-> 1TB HDD -->
+        <line class="pt-link" data-info="Internal SATA Link: NVR (SATA0) &harr; 1TB Seagate SkyHawk / WD Purple | Data + Power harness included in NVR box"
+              x1="684" y1="262" x2="684" y2="314" stroke="#1E6F3F" stroke-width="2.8" stroke-dasharray="5,3"/>
+
+        <!-- NVR LAN0 <-> Router Gi0/1 (Dedicated Uplink) -->
+        <path class="pt-link" data-info="Uplink Link: NVR (LAN0: 192.168.1.100) &harr; Router (Gi0/1: 192.168.1.1) | Short Cat6 Patch Cord (T568B) | ISOLATED from PoE ports 1-8!"
+              d="M 812 142 L 908 142 L 908 142" fill="none" stroke="#15803D" stroke-width="3"/>
+
+        <!-- NVR HDMI1 <-> Local Monitor -->
+        <path class="pt-link" data-info="Display Link (Optional): NVR (HDMI1) &rarr; Local Monitor (HDMI-IN) | Live 2x2 split view &amp; NVR setup UI"
+              d="M 812 214 L 912 214 L 912 254 L 938 254" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,3"/>
+
+        <!-- Router WAN -> ISP Cloud (Zigzag/dashed lightning style) -->
+        <path class="pt-link" data-info="WAN Link: Router (WAN0) &harr; ISP Fiber / 4G CPE &harr; Internet / Dahua P2P Cloud"
+              d="M 1018 118 L 1068 92" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="4,2"/>
+
+        <!-- ISP Cloud -> DMSS Mobile App (Wireless/Cellular) -->
+        <path class="pt-link" data-info="Remote Viewing: P2P Encrypted Stream (H.265+) &harr; DMSS App (iOS/Android) | Live View, Two-Way Talk &amp; AI Alerts"
+              d="M 1138 118 L 1138 214 L 1138 214" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,4"/>
+        <!-- Wireless arc indicators near phone -->
+        <path d="M 1126 176 A 16 16 0 0 1 1150 176" fill="none" stroke="#2563EB" stroke-width="1.3"/>
+        <path d="M 1130 183 A 10 10 0 0 1 1146 183" fill="none" stroke="#2563EB" stroke-width="1.3"/>
+
+        <!-- Router LAN Wi-Fi dashed link (local phone Wi-Fi option) -->
+        <path d="M 1018 164 C 1060 198, 1082 222, 1106 238" fill="none" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="2,3"/>
+
+        <!-- Packet Tracer Green Link Status Triangles (▲) & Amber Dots -->
+        <g id="linkLEDs">
+          <!-- Cam side -->
+          <polygon points="196,87 205,92 196,97" fill="#16A34A"/>
+          <polygon points="196,173 205,178 196,183" fill="#16A34A"/>
+          <polygon points="196,259 205,264 196,269" fill="#16A34A"/>
+          <polygon points="196,345 205,350 196,355" fill="#16A34A"/>
+          <!-- NVR PoE side -->
+          <polygon points="544,130 535,135 544,140" fill="#16A34A"/>
+          <polygon points="544,159 535,164 544,169" fill="#16A34A"/>
+          <polygon points="544,188 535,193 544,198" fill="#16A34A"/>
+          <polygon points="544,217 535,222 544,227" fill="#16A34A"/>
+          <!-- Uplink LAN0 <-> Gi0/1 -->
+          <polygon points="816,137 826,142 816,147" fill="#16A34A"/>
+          <polygon points="904,137 894,142 904,147" fill="#16A34A"/>
+          <!-- WAN -->
+          <circle cx="1024" cy="115" r="4" fill="#16A34A"/>
+          <circle cx="1062" cy="95" r="4" fill="#16A34A"/>
+          <!-- HDMI -->
+          <circle cx="820" cy="214" r="3.5" fill="#F59E0B"/>
+          <circle cx="932" cy="254" r="3.5" fill="#F59E0B"/>
+          <!-- SATA -->
+          <circle cx="684" cy="268" r="3.5" fill="#16A34A"/>
+          <circle cx="684" cy="308" r="3.5" fill="#16A34A"/>
+        </g>
+
+        <!-- Interface & IP Labels -->
+        <g class="pt-label" font-family="Consolas, monospace" font-size="8.2" font-weight="700">
+          <!-- Camera eth0 tags -->
+          <rect x="206" y="76" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7"/>
+          <text x="222" y="85" text-anchor="middle" fill="#0B5394">eth0</text>
+          <rect x="206" y="162" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7"/>
+          <text x="222" y="171" text-anchor="middle" fill="#0B5394">eth0</text>
+          <rect x="206" y="248" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7"/>
+          <text x="222" y="257" text-anchor="middle" fill="#92400E">eth0</text>
+          <rect x="206" y="334" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7"/>
+          <text x="222" y="343" text-anchor="middle" fill="#92400E">eth0</text>
+
+          <!-- NVR PoE port tags -->
+          <rect x="488" y="121" width="44" height="12" rx="2" fill="#DDEBF7" stroke="#0B5394" stroke-width="0.6"/>
+          <text x="510" y="130" text-anchor="middle" fill="#0B5394">PoE1 11W</text>
+          <rect x="488" y="150" width="44" height="12" rx="2" fill="#DDEBF7" stroke="#0B5394" stroke-width="0.6"/>
+          <text x="510" y="159" text-anchor="middle" fill="#0B5394">PoE2 11W</text>
+          <rect x="488" y="179" width="44" height="12" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="0.6"/>
+          <text x="510" y="188" text-anchor="middle" fill="#92400E">PoE3 7.5W</text>
+          <rect x="488" y="208" width="44" height="12" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="0.6"/>
+          <text x="510" y="217" text-anchor="middle" fill="#92400E">PoE4 7.5W</text>
+
+          <!-- Uplink tags -->
+          <rect x="822" y="124" width="34" height="12" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.6"/>
+          <text x="839" y="133" text-anchor="middle" fill="#166534">LAN0</text>
+          <rect x="863" y="124" width="34" height="12" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.6"/>
+          <text x="880" y="133" text-anchor="middle" fill="#166534">Gi0/1</text>
+
+          <!-- HDMI / SATA tags -->
+          <rect x="823" y="198" width="36" height="12" rx="2" fill="#F1F5F9" stroke="#64748B" stroke-width="0.6"/>
+          <text x="841" y="207" text-anchor="middle" fill="#334155">HDMI1</text>
+          <rect x="692" y="280" width="36" height="12" rx="2" fill="#DCFCE7" stroke="#1E6F3F" stroke-width="0.6"/>
+          <text x="710" y="289" text-anchor="middle" fill="#166534">SATA0</text>
+          <text x="1038" y="96" fill="#0369A1" font-size="7.5">WAN0</text>
+          <text x="1144" y="164" fill="#1D4ED8" font-size="7.5">P2P/4G</text>
+        </g>
+      </g>
+
+      <!-- Power Domain Links -->
+      <g class="layer-pwr">
+        <!-- AC Wall -> Surge -->
+        <line class="pt-link" data-info="AC Mains Feed: 230V AC 50Hz Wall Socket &rarr; 6-Way Surge Protector Strip"
+              x1="168" y1="496" x2="294" y2="496" stroke="#B91C1C" stroke-width="3.2"/>
+        <!-- Surge -> UPS -->
+        <line class="pt-link" data-info="Protected AC Feed: 6-Way Surge Strip &rarr; Mercury 650VA Line-Interactive UPS (AC-IN)"
+              x1="478" y1="496" x2="582" y2="496" stroke="#B91C1C" stroke-width="3.2"/>
+        <!-- UPS AC-OUT1 -> NVR DC-IN (via NVR PSU) -->
+        <path class="pt-link" data-info="UPS Backup #1: Mercury 650VA UPS (AC-OUT1) &rarr; NVR 48V/52V DC Adapter &rarr; DHI-NVR1108HS-8P-S3/H (powers NVR + HDD + all 4 PoE cameras)"
+              d="M 762 468 L 762 396 L 780 396 L 780 264" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="7,3"/>
+        <!-- UPS AC-OUT2 -> Router PWR -->
+        <path class="pt-link" data-info="UPS Backup #2: Mercury 650VA UPS (AC-OUT2) &rarr; Home Wi-Fi Router PSU (keeps DMSS push alerts &amp; live view online during blackouts!)"
+              d="M 812 496 L 966 496 L 966 170" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-dasharray="6,3"/>
+        <!-- UPS AC-OUT3 -> Optional Monitor -->
+        <path class="pt-link" data-info="UPS Backup #3 (Optional): Mercury 650VA UPS (AC-OUT3) &rarr; Local HDMI Monitor"
+              d="M 812 518 L 1018 518 L 1018 338" fill="none" stroke="#991B1B" stroke-width="1.6" stroke-dasharray="3,4"/>
+
+        <g class="pt-label" font-family="Consolas, monospace" font-size="7.8" font-weight="700">
+          <text x="230" y="489" text-anchor="middle" fill="#991B1B">230V AC</text>
+          <text x="530" y="489" text-anchor="middle" fill="#991B1B">SURGE-PROT</text>
+          <text x="790" y="346" fill="#991B1B">AC-OUT1 &rarr; DC-PSU</text>
+          <text x="890" y="489" text-anchor="middle" fill="#991B1B">AC-OUT2 &rarr; Router PSU</text>
+          <text x="930" y="512" text-anchor="middle" fill="#991B1B">AC-OUT3 &rarr; Monitor (opt)</text>
+        </g>
+      </g>
+
+      <!-- ===================== HARDWARE NODES ===================== -->
+
+      <!-- CAM 1: Main Gate (DH-P3D-3F-PV-P) -->
+      <g class="pt-node layer-net" transform="translate(36, 56)" filter="url(#cardShadow)"
+         data-info="CAM1 | Dahua Picoo Dual D1 (DH-P3D-3F-PV-P) | Main Gate | IP: 10.1.1.101 | 6MP (3+3MP) Dual-Lens PTZ, IP66, Mic + Speaker (Two-Way Audio), 40m Warm LED | Native PoE (-P), max 11.1 W">
+        <rect width="156" height="66" rx="6" fill="#FFFFFF" stroke="#0B5394" stroke-width="2"/>
+        <!-- Mini PTZ dual-lens icon -->
+        <rect x="8" y="10" width="32" height="20" rx="4" fill="#1E3A8A"/>
+        <circle cx="19" cy="20" r="5" fill="#93C5FD" stroke="#fff" stroke-width="1"/>
+        <circle cx="32" cy="20" r="3.5" fill="#38BDF8" stroke="#fff" stroke-width="1"/>
+        <path d="M 18 32 L 30 32 L 33 44 C 33 50, 15 50, 15 44 Z" fill="#0B5394"/>
+        <circle cx="24" cy="40" r="4.5" fill="#E0F2FE"/>
+        <!-- Labels -->
+        <text x="48" y="19" font-size="10.5" font-weight="700" fill="#0B5394">CAM1 &bull; Main Gate</text>
+        <text x="48" y="32" font-size="8.6" font-weight="600" fill="#1E293B">DH-P3D-3F-PV-P</text>
+        <text x="48" y="44" font-size="7.9" fill="#475569">6MP Dual &bull; Two-Way</text>
+        <text x="48" y="56" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#0369A1">10.1.1.101</text>
+        <rect x="116" y="46" width="34" height="13" rx="2" fill="#DDEBF7"/>
+        <text x="133" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0B5394">11.1W</text>
+      </g>
+
+      <!-- CAM 2: Driveway / Door (DH-P3D-3F-PV-P) -->
+      <g class="pt-node layer-net" transform="translate(36, 142)" filter="url(#cardShadow)"
+         data-info="CAM2 | Dahua Picoo Dual D1 (DH-P3D-3F-PV-P) | Driveway / Front Door | IP: 10.1.1.102 | 6MP (3+3MP) Dual-Lens PTZ, IP66, Mic + Speaker (Two-Way Audio), 40m Warm LED | Native PoE (-P), max 11.1 W">
+        <rect width="156" height="66" rx="6" fill="#FFFFFF" stroke="#0B5394" stroke-width="2"/>
+        <rect x="8" y="10" width="32" height="20" rx="4" fill="#1E3A8A"/>
+        <circle cx="19" cy="20" r="5" fill="#93C5FD" stroke="#fff" stroke-width="1"/>
+        <circle cx="32" cy="20" r="3.5" fill="#38BDF8" stroke="#fff" stroke-width="1"/>
+        <path d="M 18 32 L 30 32 L 33 44 C 33 50, 15 50, 15 44 Z" fill="#0B5394"/>
+        <circle cx="24" cy="40" r="4.5" fill="#E0F2FE"/>
+        <text x="48" y="19" font-size="10.5" font-weight="700" fill="#0B5394">CAM2 &bull; Driveway</text>
+        <text x="48" y="32" font-size="8.6" font-weight="600" fill="#1E293B">DH-P3D-3F-PV-P</text>
+        <text x="48" y="44" font-size="7.9" fill="#475569">6MP Dual &bull; Two-Way</text>
+        <text x="48" y="56" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#0369A1">10.1.1.102</text>
+        <rect x="116" y="46" width="34" height="13" rx="2" fill="#DDEBF7"/>
+        <text x="133" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0B5394">11.1W</text>
+      </g>
+
+      <!-- CAM 3: Side Yard (DH-IPC-HDW1431T1-A) -->
+      <g class="pt-node layer-net" transform="translate(36, 228)" filter="url(#cardShadow)"
+         data-info="CAM3 | Dahua Entry 4MP IR Eyeball (DH-IPC-HDW1431T1-A) | Side Yard | IP: 10.1.1.103 | 4MP (2K), IP67, Built-in Mic (-A, One-Way Audio), 30m IR | IEEE 802.3af PoE, max 7.5 W">
+        <rect width="156" height="66" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+        <!-- Eyeball dome icon -->
+        <rect x="9" y="16" width="30" height="8" rx="2" fill="#92400E"/>
+        <circle cx="24" cy="34" r="14" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
+        <circle cx="24" cy="34" r="8" fill="#1E293B"/>
+        <circle cx="24" cy="34" r="3" fill="#60A5FA"/>
+        <circle cx="32" cy="28" r="1.5" fill="#DC2626"/>
+        <text x="48" y="19" font-size="10.5" font-weight="700" fill="#92400E">CAM3 &bull; Side Yard</text>
+        <text x="48" y="32" font-size="8.2" font-weight="600" fill="#1E293B">DH-IPC-HDW1431T1-A</text>
+        <text x="48" y="44" font-size="7.9" fill="#475569">4MP IP67 &bull; Mic Only</text>
+        <text x="48" y="56" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#B45309">10.1.1.103</text>
+        <rect x="118" y="46" width="32" height="13" rx="2" fill="#FEF3C7"/>
+        <text x="134" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">7.5W</text>
+      </g>
+
+      <!-- CAM 4: Rear Wall (DH-IPC-HDW1431T1-A) -->
+      <g class="pt-node layer-net" transform="translate(36, 314)" filter="url(#cardShadow)"
+         data-info="CAM4 | Dahua Entry 4MP IR Eyeball (DH-IPC-HDW1431T1-A) | Rear Wall | IP: 10.1.1.104 | 4MP (2K), IP67, Built-in Mic (-A, One-Way Audio), 30m IR | IEEE 802.3af PoE, max 7.5 W">
+        <rect width="156" height="66" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+        <rect x="9" y="16" width="30" height="8" rx="2" fill="#92400E"/>
+        <circle cx="24" cy="34" r="14" fill="#FDE68A" stroke="#92400E" stroke-width="1.8"/>
+        <circle cx="24" cy="34" r="8" fill="#1E293B"/>
+        <circle cx="24" cy="34" r="3" fill="#60A5FA"/>
+        <circle cx="32" cy="28" r="1.5" fill="#DC2626"/>
+        <text x="48" y="19" font-size="10.5" font-weight="700" fill="#92400E">CAM4 &bull; Rear Wall</text>
+        <text x="48" y="32" font-size="8.2" font-weight="600" fill="#1E293B">DH-IPC-HDW1431T1-A</text>
+        <text x="48" y="44" font-size="7.9" fill="#475569">4MP IP67 &bull; Mic Only</text>
+        <text x="48" y="56" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#B45309">10.1.1.104</text>
+        <rect x="118" y="46" width="32" height="13" rx="2" fill="#FEF3C7"/>
+        <text x="134" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">7.5W</text>
+      </g>
+
+      <!-- IP66 Junction Boxes (on wall line) -->
+      <g class="layer-net" font-size="7.8" text-anchor="middle">
+        <g class="pt-node" transform="translate(352, 72)" data-info="IP66 Junction Box #1 (100x100x70mm) | Houses CAM1 RJ-45 waterproof boot &amp; sealed Cat6 splice/coupler">
+          <rect width="58" height="40" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="6" cy="6" r="1.8" fill="#475569"/><circle cx="52" cy="6" r="1.8" fill="#475569"/>
+          <circle cx="6" cy="34" r="1.8" fill="#475569"/><circle cx="52" cy="34" r="1.8" fill="#475569"/>
+          <text x="29" y="18" font-weight="700" fill="#1E293B">JB-1</text>
+          <text x="29" y="29" font-size="6.9" fill="#475569">IP66 Box</text>
+        </g>
+        <g class="pt-node" transform="translate(352, 158)" data-info="IP66 Junction Box #2 (100x100x70mm) | Houses CAM2 RJ-45 waterproof boot &amp; sealed Cat6 splice/coupler">
+          <rect width="58" height="40" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="6" cy="6" r="1.8" fill="#475569"/><circle cx="52" cy="6" r="1.8" fill="#475569"/>
+          <circle cx="6" cy="34" r="1.8" fill="#475569"/><circle cx="52" cy="34" r="1.8" fill="#475569"/>
+          <text x="29" y="18" font-weight="700" fill="#1E293B">JB-2</text>
+          <text x="29" y="29" font-size="6.9" fill="#475569">IP66 Box</text>
+        </g>
+        <g class="pt-node" transform="translate(352, 244)" data-info="IP66 Junction Box #3 (100x100x70mm) | Houses CAM3 RJ-45 waterproof boot &amp; sealed Cat6 splice/coupler">
+          <rect width="58" height="40" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="6" cy="6" r="1.8" fill="#475569"/><circle cx="52" cy="6" r="1.8" fill="#475569"/>
+          <circle cx="6" cy="34" r="1.8" fill="#475569"/><circle cx="52" cy="34" r="1.8" fill="#475569"/>
+          <text x="29" y="18" font-weight="700" fill="#1E293B">JB-3</text>
+          <text x="29" y="29" font-size="6.9" fill="#475569">IP66 Box</text>
+        </g>
+        <g class="pt-node" transform="translate(352, 330)" data-info="IP66 Junction Box #4 (100x100x70mm) | Houses CAM4 RJ-45 waterproof boot &amp; sealed Cat6 splice/coupler">
+          <rect width="58" height="40" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="6" cy="6" r="1.8" fill="#475569"/><circle cx="52" cy="6" r="1.8" fill="#475569"/>
+          <circle cx="6" cy="34" r="1.8" fill="#475569"/><circle cx="52" cy="34" r="1.8" fill="#475569"/>
+          <text x="29" y="18" font-weight="700" fill="#1E293B">JB-4</text>
+          <text x="29" y="29" font-size="6.9" fill="#475569">IP66 Box</text>
+        </g>
+      </g>
+
+      <!-- DAHUA 8-PORT PoE NVR (CENTERPIECE RACK CHASSIS) -->
+      <g class="pt-node layer-net" transform="translate(548, 92)" filter="url(#cardShadow)"
+         data-info="NVR1 | Dahua DHI-NVR1108HS-8P-S3/H | 8-Ch 1U Rack NVR (80 Mbps in/storage, 1x SATA up to 8TB) w/ 8 PoE Ports (72 W total, 25.5 W/port) | Uses 6/8 logical video ch (each dual-lens P3D = 2 ch) -> 2 spare single-lens ch | PoE GW: 10.1.1.1 | LAN0: 192.168.1.100 | Base draw &le; 10 W">
+        <rect width="264" height="170" rx="7" fill="url(#nvrGrad)" stroke="#0A1628" stroke-width="2"/>
+        <!-- Rack ears -->
+        <rect x="-7" y="12" width="7" height="146" rx="2" fill="#475569"/>
+        <rect x="264" y="12" width="7" height="146" rx="2" fill="#475569"/>
+        <text x="132" y="22" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">Dahua DHI-NVR1108HS-8P-S3/H</text>
+        <text x="132" y="34" text-anchor="middle" font-size="8.1" fill="#CBD5E1">8-Ch (6/8 Used) &bull; 72W PoE &bull; 80 Mbps &bull; H.265+</text>
+
+        <!-- PoE 1-4 Active Ports -->
+        <g font-family="Consolas, monospace" font-size="7.8" font-weight="700">
+          <rect x="10" y="46" width="54" height="22" rx="3" fill="#0B5394" stroke="#93C5FD"/>
+          <circle cx="17" cy="57" r="2.6" fill="#4ADE80"/><text x="41" y="60" text-anchor="middle" fill="#fff">PoE1</text>
+
+          <rect x="10" y="74" width="54" height="22" rx="3" fill="#0B5394" stroke="#93C5FD"/>
+          <circle cx="17" cy="85" r="2.6" fill="#4ADE80"/><text x="41" y="88" text-anchor="middle" fill="#fff">PoE2</text>
+
+          <rect x="10" y="102" width="54" height="22" rx="3" fill="#B45309" stroke="#FCD34D"/>
+          <circle cx="17" cy="113" r="2.6" fill="#4ADE80"/><text x="41" y="116" text-anchor="middle" fill="#fff">PoE3</text>
+
+          <rect x="10" y="130" width="54" height="22" rx="3" fill="#B45309" stroke="#FCD34D"/>
+          <circle cx="17" cy="141" r="2.6" fill="#4ADE80"/><text x="41" y="144" text-anchor="middle" fill="#fff">PoE4</text>
+        </g>
+
+        <!-- PoE 5-8 Spare -->
+        <rect x="74" y="46" width="106" height="50" rx="4" fill="#0F172A" stroke="#64748B" stroke-dasharray="3,2"/>
+        <text x="127" y="61" text-anchor="middle" font-size="7.6" font-weight="700" fill="#94A3B8">PoE 5&ndash;8 (2 ch free)</text>
+        <g fill="#334155" stroke="#64748B" stroke-width="0.8">
+          <rect x="82" y="69" width="19" height="16" rx="2"/>
+          <rect x="105" y="69" width="19" height="16" rx="2"/>
+          <rect x="128" y="69" width="19" height="16" rx="2"/>
+          <rect x="151" y="69" width="19" height="16" rx="2"/>
+        </g>
+        <g fill="#94A3B8" font-size="7" text-anchor="middle" font-family="Consolas, monospace">
+          <text x="91.5" y="80">5</text><text x="114.5" y="80">6</text>
+          <text x="137.5" y="80">7</text><text x="160.5" y="80">8</text>
+        </g>
+
+        <!-- System LEDs & IP badges -->
+        <rect x="74" y="102" width="106" height="50" rx="4" fill="#0F1F33" stroke="#475569"/>
+        <text x="127" y="116" text-anchor="middle" font-family="Consolas, monospace" font-size="7.6" fill="#93C5FD">PoE GW: 10.1.1.1</text>
+        <text x="127" y="128" text-anchor="middle" font-family="Consolas, monospace" font-size="7.6" fill="#86EFAC">LAN0: 192.168.1.100</text>
+        <g font-size="7.1" fill="#CBD5E1">
+          <circle cx="84" cy="140" r="2.3" fill="#4ADE80"/><text x="89" y="142.5">PWR</text>
+          <circle cx="117" cy="140" r="2.3" fill="#4ADE80"/><text x="122" y="142.5">NET</text>
+          <circle cx="149" cy="140" r="2.3" fill="#FBBF24"/><text x="154" y="142.5">HDD</text>
+        </g>
+
+        <!-- Right-hand dedicated ports -->
+        <rect x="190" y="46" width="64" height="32" rx="3" fill="#166534" stroke="#86EFAC" stroke-width="1.2"/>
+        <text x="222" y="60" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">LAN0</text>
+        <text x="222" y="71" text-anchor="middle" font-size="6.9" fill="#DCFCE7">Uplink Only</text>
+
+        <rect x="190" y="88" width="64" height="28" rx="3" fill="#334155" stroke="#94A3B8"/>
+        <text x="222" y="105" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#F1F5F9">HDMI1/VGA</text>
+
+        <rect x="190" y="124" width="64" height="28" rx="3" fill="#7F1D1D" stroke="#FCA5A5"/>
+        <text x="222" y="137" text-anchor="middle" font-family="Consolas, monospace" font-size="7.6" font-weight="700" fill="#FEE2E2">DC-IN</text>
+        <text x="222" y="147" text-anchor="middle" font-size="6.6" fill="#FECACA">48V/52V PSU</text>
+      </g>
+
+      <!-- Internal 1TB SATA HDD -->
+      <g class="pt-node layer-net" transform="translate(562, 314)" filter="url(#cardShadow)"
+         data-info="HDD0 | 1TB Seagate SkyHawk or WD Purple | SATA Internal Surveillance Drive | 24/7 continuous write cycle | Power ~6 W via NVR">
+        <rect width="196" height="58" rx="6" fill="#FFFFFF" stroke="#1E6F3F" stroke-width="1.8"/>
+        <!-- Platter icon -->
+        <rect x="12" y="10" width="32" height="38" rx="3" fill="#1E293B"/>
+        <circle cx="28" cy="27" r="10" fill="#94A3B8"/>
+        <circle cx="28" cy="27" r="3" fill="#0F172A"/>
+        <line x1="28" y1="27" x2="36" y2="39" stroke="#F8FAFC" stroke-width="1.8"/>
+        <text x="54" y="23" font-size="10.2" font-weight="700" fill="#166534">1TB Surveillance HDD</text>
+        <text x="54" y="36" font-size="8.2" fill="#334155">SkyHawk / WD Purple</text>
+        <text x="54" y="48" font-family="Consolas, monospace" font-size="7.8" fill="#475569">SATA0 &bull; ~6W &bull; 24/7</text>
+      </g>
+
+      <!-- Home Wi-Fi Router (Classic PT Blue Circle Style) -->
+      <g class="pt-node layer-net" transform="translate(908, 102)" filter="url(#cardShadow)"
+         data-info="RTR1 | Home Wi-Fi Router (Fiber / 4G CPE) | Gateway: 192.168.1.1/24 | Gi0/1 connected to NVR LAN0 ONLY | Keep powered by 650VA UPS (~10 W) so DMSS alerts survive blackouts">
+        <!-- Antennas -->
+        <line x1="22" y1="22" x2="10" y2="-4" stroke="#1E4E79" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="88" y1="22" x2="100" y2="-4" stroke="#1E4E79" stroke-width="3.2" stroke-linecap="round"/>
+        <rect width="110" height="68" rx="8" fill="url(#rtrGrad)" stroke="#0F2340" stroke-width="1.8"/>
+        <!-- Packet Tracer crossed router arrows -->
+        <line x1="28" y1="23" x2="82" y2="23" stroke="#FFFFFF" stroke-width="2"/>
+        <polygon points="82,23 74,19 74,27" fill="#FFFFFF"/>
+        <polygon points="28,23 36,19 36,27" fill="#FFFFFF"/>
+        <text x="55" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Wi-Fi Router</text>
+        <text x="55" y="54" text-anchor="middle" font-family="Consolas, monospace" font-size="8.2" fill="#DCFCE7">192.168.1.1</text>
+      </g>
+
+      <!-- ISP / Internet Cloud -->
+      <g class="pt-node layer-net" transform="translate(1062, 50)" filter="url(#cardShadow)"
+         data-info="ISP / Internet &amp; Dahua P2P Cloud | Encrypted remote relay for DMSS mobile app live view, playback, push alerts &amp; two-way talk">
+        <path d="M 28 52 C 8 52, 6 28, 26 26 C 30 8, 56 6, 66 18 C 80 10, 102 18, 98 34 C 114 36, 112 52, 92 52 Z"
+              fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+        <text x="58" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">ISP / Cloud</text>
+        <text x="58" y="46" text-anchor="middle" font-size="7.6" fill="#475569">Dahua P2P</text>
+      </g>
+
+      <!-- Local Monitor (Optional) -->
+      <g class="pt-node layer-net" transform="translate(938, 240)" filter="url(#cardShadow)"
+         data-info="MON1 (Optional) | Local HDMI / VGA Display | Shows 2x2 quad live view &amp; NVR local configuration GUI">
+        <rect width="122" height="78" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.8"/>
+        <rect x="7" y="7" width="108" height="58" rx="3" fill="#0F172A"/>
+        <!-- 2x2 camera quad grid -->
+        <rect x="10" y="10" width="50" height="25" fill="#1E3A8A"/>
+        <rect x="62" y="10" width="50" height="25" fill="#1E3A8A"/>
+        <rect x="10" y="37" width="50" height="25" fill="#78350F"/>
+        <rect x="62" y="37" width="50" height="25" fill="#78350F"/>
+        <g fill="#E0F2FE" font-size="7" font-family="Consolas, monospace" text-anchor="middle">
+          <text x="35" y="25">CAM1</text><text x="87" y="25">CAM2</text>
+          <text x="35" y="52">CAM3</text><text x="87" y="52">CAM4</text>
+        </g>
+        <rect x="51" y="78" width="20" height="10" fill="#475569"/>
+        <rect x="34" y="88" width="54" height="6" rx="2" fill="#334155"/>
+        <text x="61" y="108" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Monitor (Opt.)</text>
+      </g>
+
+      <!-- DMSS Smartphone Endpoint -->
+      <g class="pt-node layer-net" transform="translate(1098, 214)" filter="url(#cardShadow)"
+         data-info="APP1 | DMSS Mobile App (iOS / Android) | Connects via Wi-Fi LAN or 4G/5G P2P | Live View, Playback, AI Alerts &amp; Two-Way Talk to CAM1 &amp; CAM2">
+        <rect width="84" height="128" rx="11" fill="#0F172A" stroke="#1D4ED8" stroke-width="2"/>
+        <rect x="6" y="14" width="72" height="96" rx="4" fill="#EFF6FF"/>
+        <rect x="30" y="6" width="24" height="3" rx="1.5" fill="#475569"/>
+        <circle cx="42" cy="119" r="4" fill="#334155"/>
+        <text x="42" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B5394">DMSS</text>
+        <rect x="13" y="42" width="27" height="18" rx="2" fill="#1E3A8A"/>
+        <rect x="44" y="42" width="27" height="18" rx="2" fill="#1E3A8A"/>
+        <rect x="13" y="63" width="27" height="18" rx="2" fill="#92400E"/>
+        <rect x="44" y="63" width="27" height="18" rx="2" fill="#92400E"/>
+        <rect x="15" y="88" width="54" height="14" rx="7" fill="#16A34A"/>
+        <text x="42" y="98" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">2-WAY TALK</text>
+        <text x="42" y="142" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0B5394">Client Phone</text>
+      </g>
+
+      <!-- POWER DOMAIN HARDWARE NODES -->
+      <!-- AC Wall Socket -->
+      <g class="pt-node layer-pwr" transform="translate(46, 464)" filter="url(#cardShadow)"
+         data-info="AC1 | 230V AC 50Hz Wall Socket | Dedicated mains circuit recommended">
+        <rect width="122" height="64" rx="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+        <rect x="14" y="16" width="32" height="32" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+        <rect x="27" y="21" width="6" height="8" rx="1" fill="#1E293B"/>
+        <rect x="19" y="34" width="7" height="5" rx="1" fill="#1E293B"/>
+        <rect x="34" y="34" width="7" height="5" rx="1" fill="#1E293B"/>
+        <text x="54" y="29" font-size="9.8" font-weight="700" fill="#991B1B">AC Socket</text>
+        <text x="54" y="42" font-size="8.4" fill="#475569">230V / 50Hz</text>
+      </g>
+
+      <!-- 6-Way Surge Protector -->
+      <g class="pt-node layer-pwr" transform="translate(294, 464)" filter="url(#cardShadow)"
+         data-info="SRG1 | 6-Way Surge Protector Extension (KSh 1,800 est.) | Lightning &amp; transient voltage protection">
+        <rect width="184" height="64" rx="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+        <rect x="12" y="14" width="160" height="22" rx="4" fill="#E2E8F0" stroke="#64748B"/>
+        <circle cx="28" cy="25" r="4.5" fill="#DC2626"/>
+        <g fill="#475569">
+          <rect x="46" y="20" width="14" height="10" rx="1.5"/>
+          <rect x="66" y="20" width="14" height="10" rx="1.5"/>
+          <rect x="86" y="20" width="14" height="10" rx="1.5"/>
+          <rect x="106" y="20" width="14" height="10" rx="1.5"/>
+          <rect x="126" y="20" width="14" height="10" rx="1.5"/>
+          <rect x="146" y="20" width="14" height="10" rx="1.5"/>
+        </g>
+        <text x="92" y="51" text-anchor="middle" font-size="9.4" font-weight="700" fill="#991B1B">6-Way Surge Protector</text>
+      </g>
+
+      <!-- Mercury 650VA UPS -->
+      <g class="pt-node layer-pwr" transform="translate(582, 456)" filter="url(#cardShadow)"
+         data-info="UPS1 | Mercury 650VA Maverick Line-Interactive UPS (~360W rating, KSh 5,500 est.) | Load: ~63 W peak (~17% load) | Powers NVR + 4 PoE Cams + Router">
+        <rect width="230" height="80" rx="7" fill="#1F2937" stroke="#DC2626" stroke-width="2"/>
+        <!-- Mini battery indicator -->
+        <rect x="16" y="16" width="38" height="48" rx="4" fill="#111827" stroke="#6B7280"/>
+        <rect x="23" y="26" width="24" height="8" rx="1" fill="#22C55E"/>
+        <rect x="23" y="37" width="24" height="8" rx="1" fill="#22C55E"/>
+        <rect x="23" y="48" width="24" height="8" rx="1" fill="#22C55E"/>
+        <text x="66" y="29" font-size="11" font-weight="700" fill="#FFFFFF">Mercury 650VA UPS</text>
+        <text x="66" y="43" font-size="8.4" fill="#FCA5A5">Line-Interactive Backup (~360W)</text>
+        <text x="66" y="56" font-family="Consolas, monospace" font-size="7.8" fill="#86EFAC">LOAD: ~63W (17%) &bull; HEALTHY</text>
+        <text x="66" y="68" font-size="7.6" fill="#CBD5E1">OUT1: NVR &bull; OUT2: Router &bull; OUT3: Mon</text>
+      </g>
+
+      <!-- Note badge inside power zone -->
+      <g class="layer-pwr">
+        <rect x="1038" y="464" width="166" height="62" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+        <text x="1121" y="482" text-anchor="middle" font-size="8.8" font-weight="700" fill="#991B1B">BLACKOUT NOTE</text>
+        <text x="1121" y="495" text-anchor="middle" font-size="7.8" fill="#475569">Because ALL 4 cameras are</text>
+        <text x="1121" y="506" text-anchor="middle" font-size="7.8" fill="#475569">Native PoE, 1 single UPS keeps</text>
+        <text x="1121" y="517" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">Cams + NVR + Wi-Fi online!</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Interactive Inspector Bar -->
+  <div class="inspector">
+    <div id="inspText"><strong>Inspector:</strong> Hover over any camera, junction box, NVR, router, UPS, or cable link to inspect IP, interface, wattage &amp; SKU details.</div>
+    <div class="hint">Cisco Packet Tracer-style interactive diagram &bull; Offline ready</div>
+  </div>
+
+  <!-- Engineering Detail Panels -->
+  <div class="panels">
+    <!-- IP & Cable Schedule Table -->
+    <div class="card">
+      <div class="card-hd">
+        <span>IP Addressing, Interface &amp; Cable Schedule</span>
+        <span>Subnets: 10.1.1.0/24 &amp; 192.168.1.0/24</span>
+      </div>
+      <div class="card-bd">
+        <table>
+          <thead>
+            <tr>
+              <th>Host</th>
+              <th>Device / Model</th>
+              <th>IP / GW</th>
+              <th>Interfaces</th>
+              <th>Audio</th>
+              <th>Max PoE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CAM1</strong></td>
+              <td><code>DH-P3D-3F-PV-P</code> (Gate)</td>
+              <td><code>10.1.1.101</code></td>
+              <td><code>eth0</code> &harr; <code>PoE1</code> <em>(Ch 1&ndash;2)</em></td>
+              <td><span class="pill p-2w">2-Way</span></td>
+              <td>11.1 W</td>
+            </tr>
+            <tr>
+              <td><strong>CAM2</strong></td>
+              <td><code>DH-P3D-3F-PV-P</code> (Driveway)</td>
+              <td><code>10.1.1.102</code></td>
+              <td><code>eth0</code> &harr; <code>PoE2</code> <em>(Ch 3&ndash;4)</em></td>
+              <td><span class="pill p-2w">2-Way</span></td>
+              <td>11.1 W</td>
+            </tr>
+            <tr>
+              <td><strong>CAM3</strong></td>
+              <td><code>DH-IPC-HDW1431T1-A</code> (Side)</td>
+              <td><code>10.1.1.103</code></td>
+              <td><code>eth0</code> &harr; <code>PoE3</code> <em>(Ch 5)</em></td>
+              <td><span class="pill p-mic">Mic</span></td>
+              <td>7.5 W</td>
+            </tr>
+            <tr>
+              <td><strong>CAM4</strong></td>
+              <td><code>DH-IPC-HDW1431T1-A</code> (Rear)</td>
+              <td><code>10.1.1.104</code></td>
+              <td><code>eth0</code> &harr; <code>PoE4</code> <em>(Ch 6)</em></td>
+              <td><span class="pill p-mic">Mic</span></td>
+              <td>7.5 W</td>
+            </tr>
+            <tr>
+              <td><strong>PoE 5&ndash;8</strong></td>
+              <td><em>2 spare ch (dual-lens = 2 ch/cam)</em></td>
+              <td><code>10.1.1.105+</code></td>
+              <td><code>Ch 7&ndash;8</code> free</td>
+              <td><span class="pill p-sp">Spare</span></td>
+              <td>34.8 W free</td>
+            </tr>
+            <tr>
+              <td><strong>NVR1</strong></td>
+              <td><code>DHI-NVR1108HS-8P-S3/H</code></td>
+              <td><code>192.168.1.100</code></td>
+              <td><code>LAN0</code> &harr; <code>Gi0/1</code></td>
+              <td><span class="pill p-lan">Uplink</span></td>
+              <td>72 W Budget</td>
+            </tr>
+            <tr>
+              <td><strong>RTR1</strong></td>
+              <td>Home Wi-Fi Router (ISP)</td>
+              <td><code>192.168.1.1</code></td>
+              <td><code>Gi0/1</code> / <code>WAN0</code></td>
+              <td><span class="pill p-lan">Gateway</span></td>
+              <td>~10 W (UPS)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PoE Budget + Visual T568B Plug -->
+    <div class="card">
+      <div class="card-hd green">
+        <span>PoE Power Budget &amp; T568B Plug Pinout</span>
+        <span>37.2 W / 72 W (51.7%)</span>
+      </div>
+      <div class="card-bd">
+        <div class="budget-wrap">
+          <div class="budget-labels">
+            <strong>NVR PoE Load (Peak / Full Night LED + PT)</strong>
+            <span><strong>37.2 W</strong> used &bull; <strong>34.8 W</strong> spare</span>
+          </div>
+          <div class="budget-bar">
+            <div class="seg-c1" style="width:15.4%" title="CAM1: 11.1W"></div>
+            <div class="seg-c2" style="width:15.4%" title="CAM2: 11.1W"></div>
+            <div class="seg-c3" style="width:10.4%" title="CAM3: 7.5W"></div>
+            <div class="seg-c4" style="width:10.4%" title="CAM4: 7.5W"></div>
+          </div>
+          <div class="budget-legend">
+            <span><span class="dot seg-c1"></span>CAM1 (11.1W)</span>
+            <span><span class="dot seg-c2"></span>CAM2 (11.1W)</span>
+            <span><span class="dot seg-c3"></span>CAM3 (7.5W)</span>
+            <span><span class="dot seg-c4"></span>CAM4 (7.5W)</span>
+            <span><span class="dot" style="background:#E2E8F0;border:1px solid #94A3B8"></span>Spare (34.8W)</span>
+          </div>
+        </div>
+
+        <!-- Visual RJ-45 T568B Plug SVG (gold contacts UP, clip AWAY) -->
+        <svg viewBox="0 0 420 116" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">
+          <text x="0" y="13" font-size="9.5" font-weight="700" fill="#1B365D">RJ-45 T568B (Both Ends) — Gold Pins Facing UP, Clip Facing AWAY</text>
+          <!-- Plug body -->
+          <rect x="20" y="20" width="160" height="44" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+          <rect x="28" y="20" width="144" height="14" rx="2" fill="#CBD5E1"/>
+          <!-- Wire leads (Pins 1-8) -->
+          <!-- 1: W/O -->
+          <rect x="34" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="36" y="64" width="8" height="32" fill="#F97316"/>
+          <rect x="38" y="64" width="4" height="32" fill="#FFFFFF"/>
+          <!-- 2: O -->
+          <rect x="52" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="54" y="64" width="8" height="32" fill="#F97316"/>
+          <!-- 3: W/G -->
+          <rect x="70" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="72" y="64" width="8" height="32" fill="#16A34A"/>
+          <rect x="74" y="64" width="4" height="32" fill="#FFFFFF"/>
+          <!-- 4: B -->
+          <rect x="88" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="90" y="64" width="8" height="32" fill="#2563EB"/>
+          <!-- 5: W/B -->
+          <rect x="106" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="108" y="64" width="8" height="32" fill="#2563EB"/>
+          <rect x="110" y="64" width="4" height="32" fill="#FFFFFF"/>
+          <!-- 6: G -->
+          <rect x="124" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="126" y="64" width="8" height="32" fill="#16A34A"/>
+          <!-- 7: W/Br -->
+          <rect x="142" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="144" y="64" width="8" height="32" fill="#78350F"/>
+          <rect x="146" y="64" width="4" height="32" fill="#FFFFFF"/>
+          <!-- 8: Br -->
+          <rect x="160" y="22" width="12" height="14" fill="#F59E0B" opacity="0.65"/>
+          <rect x="162" y="64" width="8" height="32" fill="#78350F"/>
+
+          <!-- Pin numbers -->
+          <g font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#1E293B" text-anchor="middle">
+            <text x="40" y="109">1</text><text x="58" y="109">2</text>
+            <text x="76" y="109">3</text><text x="94" y="109">4</text>
+            <text x="112" y="109">5</text><text x="130" y="109">6</text>
+            <text x="148" y="109">7</text><text x="166" y="109">8</text>
+          </g>
+
+          <!-- Compact color key -->
+          <g font-size="8.7" fill="#334155">
+            <text x="196" y="34"><strong>1</strong> W/O &nbsp; TX+ (PoE A)</text>
+            <text x="196" y="49"><strong>2</strong> O &nbsp;&nbsp;&nbsp;&nbsp; TX&minus; (PoE A)</text>
+            <text x="196" y="64"><strong>3</strong> W/G &nbsp; RX+ (PoE A)</text>
+            <text x="196" y="79"><strong>4</strong> B &nbsp;&nbsp;&nbsp;&nbsp; PoE B (+)</text>
+            <text x="308" y="34"><strong>5</strong> W/B &nbsp; PoE B (+)</text>
+            <text x="308" y="49"><strong>6</strong> G &nbsp;&nbsp;&nbsp;&nbsp; RX&minus; (PoE A)</text>
+            <text x="308" y="64"><strong>7</strong> W/Br  PoE B (&minus;)</text>
+            <text x="308" y="79"><strong>8</strong> Br &nbsp;&nbsp;&nbsp; PoE B (&minus;)</text>
+            <text x="196" y="102" font-size="7.8" fill="#166534" font-weight="700">&#x2713; Pure Copper Cat6 ONLY (no CCA) &bull; &le; 100 m per run</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Cable Type Legend -->
+    <div class="legend-strip">
+      <strong>LEGEND:</strong>
+      <div class="leg-item"><span class="leg-line" style="border-color:#0B5394"></span>Cat6 PoE (Two-Way Audio, 11.1W)</div>
+      <div class="leg-item"><span class="leg-line" style="border-color:#B45309"></span>Cat6 PoE (Mic-Only, 7.5W)</div>
+      <div class="leg-item"><span class="leg-line" style="border-color:#15803D"></span>Cat6 Patch Uplink (LAN0 &harr; Gi0/1)</div>
+      <div class="leg-item"><span class="leg-line" style="border-color:#475569;border-top-style:dashed"></span>HDMI / SATA Internal</div>
+      <div class="leg-item"><span class="leg-line" style="border-color:#B91C1C"></span>230V AC Mains / UPS Backup</div>
+      <div class="leg-item"><span class="status-tri"></span>Link Up (PoE Active)</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><strong>Client:</strong> Conrade &bull; <strong>System:</strong> 4-Camera Outdoor Native PoE (Option 2 Recommended) &bull; <strong>Verify:</strong> <code>-P</code> (PoE) &amp; <code>-A</code> (Mic) SKUs</span>
+    <span><strong>Turnkey Est.:</strong> KSh 76,680 Exc. VAT* / KSh 88,949 Inc. 16% VAT* &bull; Generated 2026-12-20</span>
+  </div>
+</div>
+
+<script>
+  const insp = document.getElementById('inspText');
+  const defaultInsp = insp.innerHTML;
+  document.querySelectorAll('[data-info]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      insp.innerHTML = '<strong>Selected:</strong> ' + el.getAttribute('data-info');
+    });
+    el.addEventListener('mouseleave', () => {
+      insp.innerHTML = defaultInsp;
+    });
+  });
+
+  function setLayer(mode) {
+    ['btnAll', 'btnNet', 'btnPwr'].forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById(mode === 'all' ? 'btnAll' : (mode === 'net' ? 'btnNet' : 'btnPwr')).classList.add('active');
+    document.querySelectorAll('.layer-net').forEach(el => el.classList.toggle('dimmed', mode === 'pwr'));
+    document.querySelectorAll('.layer-pwr').forEach(el => el.classList.toggle('dimmed', mode === 'net'));
+  }
+
+  let gridOn = true;
+  function toggleGrid() {
+    gridOn = !gridOn;
+    document.getElementById('gridRect').style.display = gridOn ? 'block' : 'none';
+    const b = document.getElementById('btnGrid');
+    b.textContent = 'Grid: ' + (gridOn ? 'ON' : 'OFF');
+    b.classList.toggle('active', gridOn);
+  }
+
+  let lblOn = true;
+  function toggleLabels() {
+    lblOn = !lblOn;
+    document.querySelectorAll('.pt-label').forEach(el => el.style.display = lblOn ? 'block' : 'none');
+    const b = document.getElementById('btnIp');
+    b.textContent = 'IP / Port Labels: ' + (lblOn ? 'ON' : 'OFF');
+    b.classList.toggle('active', lblOn);
+  }
+
+  function downloadSvg() {
+    const svgEl = document.getElementById('ptCanvas');
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const data = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Conrade_Option2_PacketTracer_Topology.svg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

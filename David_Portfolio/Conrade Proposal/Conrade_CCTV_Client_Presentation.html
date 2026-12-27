@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Conrade — 4-Camera Outdoor Native PoE CCTV Proposal</title>
+<style>
+  :root {
+    --navy: #0F2340;
+    --navy-2: #1B365D;
+    --blue: #0B5394;
+    --green: #1E6F3F;
+    --green-lt: #E2F0D9;
+    --amber: #B45309;
+    --amber-lt: #FEF3C7;
+    --red: #B91C1C;
+    --bg: #E5EAF0;
+    --surface: #FFFFFF;
+    --muted-bg: #F4F7FA;
+    --border: #CBD5E1;
+    --text: #1E293B;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", Calibri, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Presenter Bar */
+  .topbar {
+    height: 46px;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 20;
+  }
+  .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ADE80; }
+  .controls { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+  .tbtn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.12s;
+  }
+  .tbtn:hover { background: rgba(255,255,255,0.24); }
+  .tbtn.active { background: #16A34A; border-color: #4ADE80; }
+  .tbtn.vat-on { background: #D97706; border-color: #FCD34D; }
+  .slide-counter { font-size: 11.5px; opacity: 0.85; min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* Deck Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 22px;
+    overflow: hidden;
+    position: relative;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1160px;
+    height: 100%;
+    max-height: 652px;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: 0 12px 36px rgba(15, 35, 64, 0.18);
+    border: 1px solid #B8C4D4;
+    overflow: hidden;
+    flex-direction: column;
+    position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover slide */
+  .cover {
+    background: linear-gradient(135deg, #0B192C 0%, #1B365D 55%, #1E6F3F 100%);
+    color: #FFFFFF;
+    justify-content: center;
+    padding: 56px 64px;
+  }
+  .cover-eyebrow {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    width: fit-content;
+  }
+  .cover h1 { font-size: 40px; line-height: 1.13; font-weight: 800; max-width: 820px; margin-bottom: 16px; }
+  .cover p.lead { font-size: 17px; opacity: 0.9; max-width: 720px; line-height: 1.5; margin-bottom: 34px; }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+    gap: 16px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    padding-top: 22px;
+    max-width: 820px;
+  }
+  .cover-meta .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.72; }
+  .cover-meta .v { font-size: 15px; font-weight: 700; margin-top: 4px; }
+
+  /* Standard slide chrome */
+  .s-head {
+    padding: 18px 34px 12px;
+    border-bottom: 2px solid var(--navy-2);
+    background: #FCFDFE;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .s-head .kicker { font-size: 10.5px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.9px; }
+  .s-head h2 { font-size: 24px; color: var(--navy); font-weight: 800; margin-top: 2px; }
+  .s-head .badge {
+    background: var(--muted-bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy-2);
+    white-space: nowrap;
+  }
+  .s-body {
+    flex: 1;
+    padding: 20px 34px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .s-foot {
+    height: 30px;
+    padding: 0 34px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* Grids & Cards */
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .kpi {
+    background: var(--muted-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 7px;
+    padding: 16px 16px 14px;
+  }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi.amber { border-top-color: var(--amber); }
+  .kpi.navy { border-top-color: var(--navy); }
+  .kpi .num { font-size: 28px; font-weight: 800; color: var(--navy); }
+  .kpi .lbl { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 3px; }
+  .kpi .sub { font-size: 10.5px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card.rec {
+    border: 2px solid var(--green);
+    background: linear-gradient(180deg, #F3FBF5 0%, #FFFFFF 36%);
+    box-shadow: 0 6px 18px rgba(30, 111, 63, 0.12);
+  }
+  .card h3 { font-size: 15.5px; color: var(--navy); font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .rec-tag { background: var(--green); color: #fff; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.4px; }
+  .price-big { font-size: 27px; font-weight: 800; color: var(--navy); }
+  .card.rec .price-big { color: var(--green); }
+  .price-sub { font-size: 11px; color: var(--muted); margin-top: -5px; }
+  .card ul { margin-left: 16px; font-size: 12px; line-height: 1.55; color: var(--text); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; width: fit-content; }
+  .pill-2w { background: #DDEBF7; color: #0B5394; }
+  .pill-mic { background: #FEF3C7; color: #92400E; }
+  .pill-poe { background: #DCFCE7; color: #166534; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
+  th, td { border-bottom: 1px solid #E2E8F0; padding: 5.5px 8px; text-align: left; }
+  th { background: #EEF2F7; color: var(--navy); font-weight: 700; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  td.c, th.c { text-align: center; }
+  tr.sec td { background: #2F5597; color: #fff; font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; padding: 4.5px 8px; }
+  tr.tot td { background: #0F2340; color: #fff; font-weight: 800; font-size: 12.5px; border-bottom: none; padding: 7px 8px; }
+  tr.sub td { background: #E8EEF5; font-weight: 700; color: var(--navy); }
+  .est { color: #1D4ED8; font-weight: 600; }
+
+  /* Option Tabs on Slide 5 */
+  .tabs { display: flex; gap: 8px; align-items: center; }
+  .tab {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--muted-bg);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab.rec.active { background: var(--green); border-color: var(--green); }
+
+  /* Bars */
+  .bar-bg { height: 20px; background: #E2E8F0; border-radius: 5px; overflow: hidden; display: flex; border: 1px solid #CBD5E1; }
+  .bar-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700; color: #fff; }
+
+  /* Timeline */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 4px; }
+  .step {
+    background: var(--muted-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 14px;
+    position: relative;
+  }
+  .step .snum {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
+    font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+  }
+  .step.done .snum { background: var(--green); }
+  .step h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 5px; }
+  .step p { font-size: 11.3px; color: var(--muted); line-height: 1.45; }
+  .step .dur { margin-top: 8px; font-size: 10px; font-weight: 700; color: var(--green); text-transform: uppercase; }
+
+  /* Sign-off */
+  .pick-btn {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.14s;
+  }
+  .pick-btn:hover { border-color: var(--blue); }
+  .pick-btn.selected { border-color: var(--green); background: #F0FAF3; box-shadow: 0 4px 12px rgba(30,111,63,0.12); }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 6px; }
+  .sig-box { border: 1px solid var(--border); border-radius: 7px; padding: 12px 16px; background: #FAFBFD; font-size: 11.5px; }
+  .sig-line { border-bottom: 1px solid #64748B; height: 28px; margin-bottom: 4px; }
+
+  /* Bottom Navigation Dots */
+  .nav-bar {
+    height: 40px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .ndot {
+    width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; border: none; cursor: pointer; transition: all 0.14s;
+  }
+  .ndot.active { background: var(--navy); width: 26px; border-radius: 6px; }
+  .arrow-btn {
+    background: var(--muted-bg); border: 1px solid var(--border); color: var(--navy);
+    padding: 4px 12px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .arrow-btn:hover { background: #DCE6F2; }
+  .arrow-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Links inside slides */
+  .action-link {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .action-link.green { background: var(--green); }
+  .action-link:hover { opacity: 0.92; }
+
+  /* Print all slides as clean landscape PDF pages */
+  @page { size: A4 landscape; margin: 6mm; }
+  @media print {
+    body { overflow: visible; background: #fff; display: block; }
+    .topbar, .nav-bar { display: none !important; }
+    .stage { display: block; padding: 0; overflow: visible; }
+    .slide {
+      display: flex !important;
+      max-width: 100%;
+      max-height: none;
+      height: 196mm;
+      border: 1px solid #CBD5E1;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Presenter Top Bar -->
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>CONRADE CCTV PROPOSAL &mdash; CLIENT DECK</div>
+  <div class="controls">
+    <button class="tbtn vat-on" id="vatToggle" onclick="toggleVat()">Prices: Exc. 16% VAT</button>
+    <a class="tbtn" href="Conrade_Option2_PacketTracer_Diagram.html" target="_blank">Packet Tracer Diagram</a>
+    <a class="tbtn" href="Conrade_CCTV_Full_Itemized_PoE_Proposal_v2.xlsx">Excel BOM</a>
+    <button class="tbtn" onclick="toggleFullscreen()">Fullscreen</button>
+    <button class="tbtn" onclick="window.print()">Print / PDF</button>
+    <span class="slide-counter" id="counter">1 / 11</span>
+  </div>
+</div>
+
+<!-- Stage -->
+<div class="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover active">
+    <div class="cover-eyebrow">Security Infrastructure Proposal &bull; 100% Native PoE</div>
+    <h1>4-Camera Outdoor Native PoE CCTV System for Conrade</h1>
+    <p class="lead">Three fully itemized turnkey options built on the Dahua &amp; DMSS ecosystem — combining dual-lens two-way audio at main entrances with weatherproof IP67 perimeter monitoring and zero PoE splitters.</p>
+    <div class="cover-meta">
+      <div><div class="k">Prepared For</div><div class="v">Conrade</div></div>
+      <div><div class="k">Architecture</div><div class="v">Native PoE (802.3af/at)</div></div>
+      <div><div class="k">Recommended</div><div class="v">Option 2 &bull; Balanced PoE</div></div>
+      <div><div class="k">Date</div><div class="v">20 Dec 2026</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: EXECUTIVE SUMMARY -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Executive Summary</div><h2>Why Explicit Native PoE Wins for Outdoor Security</h2></div>
+      <div class="badge">Single-Cable Reliability</div>
+    </div>
+    <div class="s-body">
+      <div class="g4">
+        <div class="kpi navy"><div class="num">4</div><div class="lbl">Outdoor IP Cameras</div><div class="sub">Dahua ecosystem, managed from 1 single DMSS mobile app</div></div>
+        <div class="kpi green"><div class="num">0</div><div class="lbl">PoE Splitters Needed</div><div class="sub">No external 12V adapters or fragile splitter boxes outdoors</div></div>
+        <div class="kpi"><div class="num">51.7%</div><div class="lbl">PoE Budget Used</div><div class="sub">37.2 W peak of 72 W NVR budget (34.8 W spare headroom)</div></div>
+        <div class="kpi amber"><div class="num">2 Ch</div><div class="lbl">Spare Expansion</div><div class="sub">Dual-lens cams use 2 ch each (6/8 used in Opt 1&ndash;2; 8/8 full in Opt 3)</div></div>
+      </div>
+
+      <div class="g2" style="margin-top:4px">
+        <div class="card" style="border-left:4px solid #B91C1C">
+          <h3>Wi-Fi / Non-PoE + Splitters <span class="pill" style="background:#FEE2E2;color:#991B1B">Avoid</span></h3>
+          <ul>
+            <li>Extra 12V PoE splitters or local AC sockets required at every camera.</li>
+            <li>Wi-Fi signal drops through perimeter walls and suffers congestion.</li>
+            <li>Separate power points mean cameras go dark during localized outages.</li>
+            <li>More outdoor connectors = higher moisture &amp; failure risk over time.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:4px solid #1E6F3F;background:#F7FCF9">
+          <h3>100% Native PoE (Proposed Architecture) <span class="pill pill-poe">Recommended</span></h3>
+          <ul>
+            <li><strong>One pure-copper Cat6 cable</strong> per camera carries power, video &amp; audio.</li>
+            <li>Direct plug-and-play into the Dahua 8-port PoE NVR (auto-IP <code>10.1.1.x</code>).</li>
+            <li><strong>Single 650VA UPS</strong> keeps all 4 cameras, NVR &amp; router online in blackouts.</li>
+            <li>Up to <strong>100 m</strong> per cable run inside UV-protected 20mm PVC conduit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Conrade 4-Camera PoE CCTV Proposal</span><span>Use &larr; / &rarr; keys or buttons to navigate</span></div>
+  </section>
+
+  <!-- SLIDE 3: 3 OPTIONS SIDE BY SIDE -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Proposal Options</div><h2>Three Fully Itemized Native PoE Packages</h2></div>
+      <div class="badge vat-badge">Showing: Exc. 16% VAT</div>
+    </div>
+    <div class="s-body">
+      <div class="g3">
+        <!-- Option 1 -->
+        <div class="card">
+          <h3>Option 1: Budget PoE</h3>
+          <div class="price-big" data-exc="73280">KSh 73,280</div>
+          <div class="price-sub vat-sub">Exc. VAT* &bull; Inc. VAT: KSh 85,005</div>
+          <span class="pill pill-2w">2 Two-Way + 2 Mic-Only</span>
+          <ul>
+            <li><strong>2 &times;</strong> <code>DH-P3D-3F-PV-P</code> (6MP Dual PTZ, Gate/Door)</li>
+            <li><strong>2 &times;</strong> <code>DH-IPC-HFW1230S1-A</code> (2MP IR Bullet, IP67)</li>
+            <li><strong>1TB</strong> SkyHawk / WD Purple HDD</li>
+            <li>Includes NVR, 650VA UPS, surge strip, Cat6, IP66 boxes, conduits &amp; labor</li>
+            <li><strong>Saves <span data-exc="13900">KSh 13,900</span></strong> vs. Option 3</li>
+          </ul>
+        </div>
+
+        <!-- Option 2 (Recommended) -->
+        <div class="card rec">
+          <h3>Option 2: Balanced PoE <span class="rec-tag">RECOMMENDED</span></h3>
+          <div class="price-big" data-exc="76680">KSh 76,680</div>
+          <div class="price-sub vat-sub">Exc. VAT* &bull; Inc. VAT: KSh 88,949</div>
+          <span class="pill pill-poe">2 Two-Way + 2 &times; 4MP Mic-Only</span>
+          <ul>
+            <li><strong>2 &times;</strong> <code>DH-P3D-3F-PV-P</code> (6MP Dual PTZ, Gate/Door)</li>
+            <li><strong>2 &times;</strong> <code>DH-IPC-HDW1431T1-A</code> (4MP Eyeball, IP67)</li>
+            <li><strong>1TB</strong> SkyHawk / WD Purple HDD</li>
+            <li>Sharper <strong>4MP perimeter</strong> vs. Option 1 for only <strong>+KSh 3,400</strong></li>
+            <li><strong>Saves <span data-exc="10500">KSh 10,500</span></strong> vs. Option 3</li>
+          </ul>
+        </div>
+
+        <!-- Option 3 -->
+        <div class="card">
+          <h3>Option 3: Premium Full PoE</h3>
+          <div class="price-big" data-exc="87180">KSh 87,180</div>
+          <div class="price-sub vat-sub">Exc. VAT* &bull; Inc. VAT: KSh 101,129</div>
+          <span class="pill pill-2w">4 &times; Two-Way Dual-Lens</span>
+          <ul>
+            <li><strong>4 &times;</strong> <code>DH-P3D-3F-PV-P</code> (6MP Dual PTZ all corners)</li>
+            <li>Full active deterrence &amp; talk at every corner</li>
+            <li><strong>2TB</strong> SkyHawk / WD Purple HDD included</li>
+            <li>Sized for higher 4 &times; 6MP dual-lens storage demand</li>
+            <li>Includes UPS, surge, cabling, boxes &amp; labor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:6px;padding:9px 14px;font-size:11.3px;color:#78350F">
+        <strong>All-Inclusive Pricing:</strong> Every package above includes Cameras + 8-ch PoE NVR + Surveillance HDD + Mercury 650VA UPS + 6-way Surge Strip + Pure Copper Cat6 + E-grade RJ-45 + Clipsal Clips + 4 IP66 Boxes + Conduits + Consumables + 4-point Installation + DMSS Setup + Nairobi Delivery. Toggle <strong>Exc./Inc. VAT</strong> in the top bar.
+      </div>
+    </div>
+    <div class="s-foot"><span>*Market-estimated items are flagged blue on Slide 5 &amp; Excel BOM; confirm VAT status before final invoice.</span><span>Slide 3</span></div>
+  </section>
+
+  <!-- SLIDE 4: OPTION 2 DEEP DIVE -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Recommended Solution</div><h2>Option 2 Placement Strategy: Talk Where It Counts</h2></div>
+      <div class="badge" style="background:#E2F0D9;color:#166534;border-color:#86EFAC">Best Value &amp; Clarity</div>
+    </div>
+    <div class="s-body">
+      <div class="g2">
+        <div class="card" style="border-top:4px solid #0B5394">
+          <h3>CAM 1 &amp; CAM 2 &mdash; Entrances <span class="pill pill-2w">Two-Way Audio</span></h3>
+          <p style="font-size:12px;color:#475569"><strong>Model:</strong> <code>Dahua Picoo Dual D1 (DH-P3D-3F-PV-P)</code></p>
+          <ul>
+            <li><strong>Main Gate (PoE1)</strong> &amp; <strong>Driveway / Front Door (PoE2)</strong>.</li>
+            <li><strong>6MP Dual-Lens (3+3MP):</strong> fixed wide overview + 352&deg; PT auto-tracking lens — zero blind spots.</li>
+            <li><strong>Two-Way Talk + Siren:</strong> built-in mic &amp; speaker to speak to visitors, deliveries &amp; deter intruders via DMSS.</li>
+            <li><strong>40 m Full-Color Warm LED</strong> + AI human &amp; vehicle detection (IP66).</li>
+            <li><strong>Native PoE (<code>-P</code> SKU)</strong> — max <strong>11.1 W</strong> each directly from NVR.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid #B45309">
+          <h3>CAM 3 &amp; CAM 4 &mdash; Perimeter <span class="pill pill-mic">Mic Only (4MP)</span></h3>
+          <p style="font-size:12px;color:#475569"><strong>Model:</strong> <code>Dahua Entry 4MP Eyeball (DH-IPC-HDW1431T1-A)</code></p>
+          <ul>
+            <li><strong>Side Yard (PoE3)</strong> &amp; <strong>Rear Wall (PoE4)</strong>.</li>
+            <li><strong>4MP (2K) Resolution:</strong> noticeably sharper facial/detail capture than 2MP bullets for just +KSh 1,700/cam.</li>
+            <li><strong>Built-in Mic (<code>-A</code> SKU):</strong> continuous one-way ambient audio recording over the same Cat6 cable.</li>
+            <li><strong>IP67 Weatherproof</strong> metal/composite housing + <strong>30 m Smart IR</strong>.</li>
+            <li><strong>IEEE 802.3af PoE</strong> — max <strong>7.5 W</strong> each directly from NVR.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="background:#F3FBF5;border-color:#86EFAC;padding:12px 16px">
+        <div style="font-size:12.5px;color:#14532D">
+          <strong>Why clients pick Option 2:</strong> You rarely need to <em>speak</em> through a rear-wall camera — you need two-way talk at the <strong>gate &amp; front door</strong>, plus crisp <strong>4MP video + listening audio</strong> down the sides and back. Option 2 delivers 95% of Option 3's protection, keeps 1TB HDD retention balanced, and saves <strong><span data-exc="10500">KSh 10,500</span></strong> (exc. VAT).
+          <br/><span style="font-size:11px;color:#166534"><em>Optional perimeter upgrade:</em> Swap 2 &times; IR eyeballs for 24/7 Full-Color <code>DH-IPC-HDW1439T1-A-LED</code> (~KSh 6,500&ndash;8,200/unit).</span>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Confirm '-P' suffix (PoE) and '-A' suffix (built-in mic) on supplier dispatch note.</span><span>Slide 4</span></div>
+  </section>
+
+  <!-- SLIDE 5: INTERACTIVE ITEMIZED BOM -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Full Transparency</div><h2>Itemized Turnkey Bill of Materials</h2></div>
+      <div class="tabs">
+        <button class="tab" id="tab1" onclick="showBom(1)">Option 1</button>
+        <button class="tab rec active" id="tab2" onclick="showBom(2)">Option 2 &#9733;</button>
+        <button class="tab" id="tab3" onclick="showBom(3)">Option 3</button>
+      </div>
+    </div>
+    <div class="s-body" style="padding-top:12px;gap:8px">
+      <table id="bomTable">
+        <thead>
+          <tr>
+            <th style="width:22%">Item</th>
+            <th style="width:42%">Model / Specification</th>
+            <th class="c" style="width:6%">Qty</th>
+            <th class="r" style="width:13%">Unit (KSh)</th>
+            <th class="r" style="width:13%">Total (KSh)</th>
+          </tr>
+        </thead>
+        <tbody id="bomBody"></tbody>
+      </table>
+      <div style="font-size:10.3px;color:#475569">
+        <span class="est">Blue values</span> = editable Kenya market estimates (update supplier quotes directly in <code>Conrade_CCTV_Full_Itemized_PoE_Proposal_v2.xlsx</code>). &nbsp; Dark values = user-supplied quote/BOM.
+      </div>
+    </div>
+    <div class="s-foot"><span class="vat-badge">Showing: Exc. 16% VAT</span><span>Slide 5</span></div>
+  </section>
+
+  <!-- SLIDE 6: PACKET TRACER WIRING OVERVIEW -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">System Architecture</div><h2>Option 2 Network &amp; Power Wiring Topology</h2></div>
+      <a class="action-link green" href="Conrade_Option2_PacketTracer_Diagram.html" target="_blank">Open Interactive Packet Tracer View &rarr;</a>
+    </div>
+    <div class="s-body" style="padding:12px 24px">
+      <div style="border:1px solid #CBD5E1;border-radius:7px;background:#FCFDFE;padding:6px;flex:1;display:flex;align-items:center">
+        <svg viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif" style="width:100%;height:auto">
+          <rect x="8" y="8" width="740" height="270" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-dasharray="6,4"/>
+          <text x="20" y="26" font-size="10.5" font-weight="700" fill="#1D4ED8">ISOLATED PoE CAMERA SUBNET (10.1.1.0/24) &bull; NVR INTERNAL SWITCH</text>
+          <rect x="762" y="8" width="330" height="270" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-dasharray="6,4"/>
+          <text x="774" y="26" font-size="10.5" font-weight="700" fill="#15803D">HOME LAN &amp; INTERNET (192.168.1.0/24)</text>
+          <rect x="8" y="290" width="1084" height="92" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="6,4"/>
+          <text x="20" y="308" font-size="10" font-weight="700" fill="#B91C1C">POWER BACKUP CHAIN (230V AC &rarr; SURGE &rarr; MERCURY 650VA UPS &rarr; ~63 W LOAD)</text>
+
+          <!-- Links -->
+          <path d="M 218 68 L 306 68 L 368 68 L 418 68 L 418 106 L 472 106" fill="none" stroke="#0B5394" stroke-width="2.5"/>
+          <path d="M 218 128 L 306 128 L 368 128 L 408 128 L 408 132 L 472 132" fill="none" stroke="#0B5394" stroke-width="2.5"/>
+          <path d="M 218 188 L 306 188 L 368 188 L 408 188 L 408 158 L 472 158" fill="none" stroke="#B45309" stroke-width="2.5"/>
+          <path d="M 218 248 L 306 248 L 368 248 L 418 248 L 418 184 L 472 184" fill="none" stroke="#B45309" stroke-width="2.5"/>
+          <line x1="712" y1="118" x2="796" y2="118" stroke="#15803D" stroke-width="2.8"/>
+          <line x1="712" y1="172" x2="820" y2="215" stroke="#475569" stroke-width="2" stroke-dasharray="5,3"/>
+          <line x1="910" y1="118" x2="968" y2="88" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="4,2"/>
+          <line x1="1020" y1="114" x2="1020" y2="178" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,4"/>
+          <line x1="592" y1="210" x2="592" y2="232" stroke="#1E6F3F" stroke-width="2.5" stroke-dasharray="4,2"/>
+
+          <!-- Power links -->
+          <line x1="184" y1="344" x2="262" y2="344" stroke="#B91C1C" stroke-width="2.8"/>
+          <line x1="448" y1="344" x2="516" y2="344" stroke="#B91C1C" stroke-width="2.8"/>
+          <path d="M 718 320 L 718 210" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <path d="M 728 344 L 854 344 L 854 148" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,3"/>
+
+          <!-- Link status triangles -->
+          <polygon points="470,101 462,106 470,111" fill="#16A34A"/>
+          <polygon points="470,127 462,132 470,137" fill="#16A34A"/>
+          <polygon points="470,153 462,158 470,163" fill="#16A34A"/>
+          <polygon points="470,179 462,184 470,189" fill="#16A34A"/>
+          <polygon points="794,113 786,118 794,123" fill="#16A34A"/>
+
+          <!-- Cameras -->
+          <g font-size="9.5">
+            <rect x="24" y="46" width="194" height="44" rx="5" fill="#fff" stroke="#0B5394" stroke-width="1.8"/>
+            <text x="34" y="64" font-weight="700" fill="#0B5394">CAM1 Gate &bull; DH-P3D-3F-PV-P</text>
+            <text x="34" y="79" fill="#475569" font-size="8.5">6MP Dual &bull; 2-Way &bull; 10.1.1.101 &bull; 11.1W</text>
+
+            <rect x="24" y="106" width="194" height="44" rx="5" fill="#fff" stroke="#0B5394" stroke-width="1.8"/>
+            <text x="34" y="124" font-weight="700" fill="#0B5394">CAM2 Door &bull; DH-P3D-3F-PV-P</text>
+            <text x="34" y="139" fill="#475569" font-size="8.5">6MP Dual &bull; 2-Way &bull; 10.1.1.102 &bull; 11.1W</text>
+
+            <rect x="24" y="166" width="194" height="44" rx="5" fill="#fff" stroke="#B45309" stroke-width="1.8"/>
+            <text x="34" y="184" font-weight="700" fill="#92400E">CAM3 Side &bull; DH-IPC-HDW1431T1-A</text>
+            <text x="34" y="199" fill="#475569" font-size="8.5">4MP IP67 &bull; Mic Only &bull; 10.1.1.103 &bull; 7.5W</text>
+
+            <rect x="24" y="226" width="194" height="44" rx="5" fill="#fff" stroke="#B45309" stroke-width="1.8"/>
+            <text x="34" y="244" font-weight="700" fill="#92400E">CAM4 Rear &bull; DH-IPC-HDW1431T1-A</text>
+            <text x="34" y="259" fill="#475569" font-size="8.5">4MP IP67 &bull; Mic Only &bull; 10.1.1.104 &bull; 7.5W</text>
+          </g>
+
+          <!-- JB Boxes -->
+          <g font-size="8.5" text-anchor="middle" font-weight="700" fill="#334155">
+            <rect x="298" y="52" width="76" height="32" rx="4" fill="#E2E8F0" stroke="#64748B"/><text x="336" y="71">JB-1 IP66</text>
+            <rect x="298" y="112" width="76" height="32" rx="4" fill="#E2E8F0" stroke="#64748B"/><text x="336" y="131">JB-2 IP66</text>
+            <rect x="298" y="172" width="76" height="32" rx="4" fill="#E2E8F0" stroke="#64748B"/><text x="336" y="191">JB-3 IP66</text>
+            <rect x="298" y="232" width="76" height="32" rx="4" fill="#E2E8F0" stroke="#64748B"/><text x="336" y="251">JB-4 IP66</text>
+          </g>
+
+          <!-- NVR -->
+          <rect x="472" y="76" width="240" height="134" rx="7" fill="#132238" stroke="#0F172A" stroke-width="2"/>
+          <text x="592" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">DHI-NVR1108HS-8P-S3/H</text>
+          <text x="592" y="112" text-anchor="middle" font-size="8.2" fill="#CBD5E1">8-Ch (6/8 Used) &bull; 72W PoE &bull; 80 Mbps</text>
+          <rect x="484" y="124" width="90" height="46" rx="4" fill="#1E3A5F" stroke="#60A5FA"/>
+          <text x="529" y="143" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff">PoE 1&ndash;4 (Ch 1&ndash;6)</text>
+          <text x="529" y="157" text-anchor="middle" font-size="8" fill="#86EFAC">37.2 W / 72 W</text>
+          <rect x="584" y="124" width="116" height="46" rx="4" fill="#1E293B" stroke="#64748B" stroke-dasharray="3,2"/>
+          <text x="642" y="143" text-anchor="middle" font-size="8.2" font-weight="700" fill="#CBD5E1">2 Ch Free (Ch 7&ndash;8)</text>
+          <text x="642" y="157" text-anchor="middle" font-size="8" fill="#94A3B8">34.8 W headroom</text>
+          <text x="592" y="192" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#93C5FD">GW: 10.1.1.1 | LAN0: 192.168.1.100</text>
+
+          <!-- HDD -->
+          <rect x="506" y="232" width="172" height="36" rx="5" fill="#FFFFFF" stroke="#1E6F3F" stroke-width="1.6"/>
+          <text x="592" y="254" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">1TB SkyHawk / WD Purple</text>
+
+          <!-- Router, Cloud, Monitor, Phone -->
+          <rect x="796" y="88" width="116" height="60" rx="6" fill="#1E4E79" stroke="#0F2340"/>
+          <text x="854" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Wi-Fi Router</text>
+          <text x="854" y="129" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#DCFCE7">192.168.1.1</text>
+
+          <rect x="962" y="60" width="116" height="54" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+          <text x="1020" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">ISP / P2P Cloud</text>
+          <text x="1020" y="99" text-anchor="middle" font-size="8" fill="#475569">Encrypted Stream</text>
+
+          <rect x="796" y="198" width="122" height="54" rx="5" fill="#1E293B" stroke="#475569"/>
+          <text x="857" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Local Monitor</text>
+          <text x="857" y="236" text-anchor="middle" font-size="8" fill="#CBD5E1">HDMI / VGA (Opt.)</text>
+
+          <rect x="974" y="178" width="94" height="84" rx="9" fill="#0F172A" stroke="#1D4ED8" stroke-width="1.8"/>
+          <text x="1021" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#93C5FD">DMSS App</text>
+          <text x="1021" y="226" text-anchor="middle" font-size="8" fill="#E2E8F0">Live &bull; Alerts</text>
+          <text x="1021" y="242" text-anchor="middle" font-size="8" fill="#4ADE80" font-weight="700">2-WAY TALK</text>
+
+          <!-- Power boxes -->
+          <rect x="26" y="322" width="158" height="44" rx="6" fill="#fff" stroke="#B91C1C" stroke-width="1.6"/>
+          <text x="105" y="348" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">230V AC Wall Socket</text>
+
+          <rect x="262" y="322" width="186" height="44" rx="6" fill="#fff" stroke="#B91C1C" stroke-width="1.6"/>
+          <text x="355" y="348" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">6-Way Surge Protector</text>
+
+          <rect x="516" y="318" width="224" height="52" rx="6" fill="#1F2937" stroke="#DC2626" stroke-width="1.8"/>
+          <text x="628" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Mercury 650VA UPS</text>
+          <text x="628" y="357" text-anchor="middle" font-size="8.4" fill="#86EFAC">~63W Load &bull; Keeps Alerts Live</text>
+        </svg>
+      </div>
+      <div style="font-size:11px;color:#475569;text-align:center">
+        Click <strong>Open Interactive Packet Tracer View</strong> above for hover inspection, layer toggles, PoE pinouts &amp; downloadable vector SVG.
+      </div>
+    </div>
+    <div class="s-foot"><span>T568B pure copper Cat6 (&le; 100 m per run) &bull; Router connects to NVR LAN0 ONLY</span><span>Slide 6</span></div>
+  </section>
+
+  <!-- SLIDE 7: POWER BUDGET & EXPANSION -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Engineering Margin</div><h2>Datasheet-Verified PoE Budget &amp; Blackout Protection</h2></div>
+      <div class="badge">Built for Expansion</div>
+    </div>
+    <div class="s-body">
+      <div class="card">
+        <h3>NVR PoE Power Budget &mdash; <code>DHI-NVR1108HS-8P-S3/H</code> (72 W Max)</h3>
+        <div class="bar-bg" style="height:30px;margin:4px 0">
+          <div class="bar-seg" style="width:15.4%;background:#0B5394">CAM1 11.1W</div>
+          <div class="bar-seg" style="width:15.4%;background:#2563EB">CAM2 11.1W</div>
+          <div class="bar-seg" style="width:10.4%;background:#D97706">CAM3 7.5W</div>
+          <div class="bar-seg" style="width:10.4%;background:#F59E0B;color:#1E293B">CAM4 7.5W</div>
+          <div class="bar-seg" style="width:48.4%;background:#E2E8F0;color:#334155">34.8 W Spare (2 ch free: Ch 7&ndash;8)</div>
+        </div>
+        <p style="font-size:11.6px;color:#475569">Peak simultaneous load is <strong>37.2 W (51.7%)</strong>. Because each dual-lens <code>DH-P3D-3F-PV-P</code> uses <strong>2 video channels</strong>, Options 1 &amp; 2 use <strong>6 / 8 channels</strong> (room for <strong>2 more single-lens cams</strong>), while Option 3 uses <strong>8 / 8 channels</strong> (maxed out, 44.4 W PoE).</p>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <h3>UPS Load Check &mdash; Mercury 650VA (~360 W)</h3>
+          <table>
+            <tbody>
+              <tr><td>NVR Base Power (without HDD)</td><td class="r">&le; 10 W</td></tr>
+              <tr><td>1TB Surveillance HDD (SkyHawk / Purple)</td><td class="r">~6 W</td></tr>
+              <tr><td>4 &times; Outdoor Native PoE Cameras (peak)</td><td class="r">37.2 W</td></tr>
+              <tr><td>Home Wi-Fi Router (keeps DMSS live)</td><td class="r">~10 W</td></tr>
+              <tr class="sub"><td>Estimated Total Peak AC Load</td><td class="r">~63.2 W (17%)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:#166534;margin-top:4px"><strong>Result:</strong> Comfortably backed up by a 650VA UPS. Upgrade to 850VA / APC 650VA if longer runtime during extended outages is desired.</p>
+        </div>
+
+        <div class="card">
+          <h3>Why Router + NVR Share the UPS</h3>
+          <ul>
+            <li><strong>Recording stays continuous:</strong> zero gap on the 1TB HDD during grid blinks or outages.</li>
+            <li><strong>Two-way talk &amp; alerts keep working:</strong> keeping the home Wi-Fi router on the UPS guarantees push notifications still reach your phone.</li>
+            <li><strong>Clean voltage protection:</strong> the 6-way surge protector sits ahead of the UPS to absorb lightning &amp; power spikes before reaching the hardware.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Datasheet refs: DHI-NVR1108HS-8P-S3/H (72W, 25.5W/port), DH-P3D-3F-PV-P (11.1W PoE max), DH-IPC-HDW1431T1-A (&le;7.5W)</span><span>Slide 7</span></div>
+  </section>
+
+  <!-- SLIDE 8: STANDARDS & KENYA MARKET CONTEXT -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Quality &amp; Market Benchmark</div><h2>Installation Standards &amp; 54-Model Kenya Catalogue</h2></div>
+      <div class="badge">11 Brands Benchmarked</div>
+    </div>
+    <div class="s-body">
+      <div class="g2">
+        <div class="card">
+          <h3>Mandatory Build Quality Checklist</h3>
+          <ul>
+            <li><strong>Pure Copper Cat6 ONLY</strong> (never CCA) to eliminate voltage drop on outdoor PoE runs.</li>
+            <li><strong>T568B Crimping (Both Ends)</strong> using E-grade pure copper RJ-45 jacks, verified with a LAN tester.</li>
+            <li><strong>IP66 Weatherproofing:</strong> 4 &times; 100&times;100mm junction boxes + downward <strong>drip loops</strong> + sealed tape wraps.</li>
+            <li><strong>SKU Verification Before Dispatch:</strong> confirm <code>-P</code> on <code>DH-P3D-3F-PV-P</code> (PoE) and <code>-A</code> on entry models (built-in mic).</li>
+            <li><strong>Network Isolation:</strong> router connects to NVR <code>LAN0</code> port ONLY — never into PoE ports 1&ndash;8.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Kenya Market Value Benchmark (PoE Two-Way Audio)</h3>
+          <table>
+            <thead><tr><th>Brand / Model</th><th>PoE</th><th class="r">Est. Unit (KSh)</th></tr></thead>
+            <tbody>
+              <tr style="background:#F0FAF3"><td><strong>Dahua <code>DH-P3D-3F-PV-P</code> (6MP Dual)</strong></td><td>Native</td><td class="r"><strong>9,000*</strong></td></tr>
+              <tr><td>Dahua TiOC <code>HFW3449T1-AS-PV</code> (4MP)</td><td>802.3af</td><td class="r">15,500&ndash;19,000</td></tr>
+              <tr><td>Hikvision <code>DS-2CD2347G2H-LISU/SL</code></td><td>802.3af</td><td class="r">17,900*</td></tr>
+              <tr><td>Hikvision <code>DS-2CD2347G2-LSU/SL</code> (4MP)</td><td>802.3af</td><td class="r">20,000&ndash;23,000</td></tr>
+              <tr><td>Reolink <code>RLC-811A</code> (4K, 5&times; zoom)</td><td>802.3af</td><td class="r">21,000&ndash;28,000</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:10.7px;color:#475569;margin-top:4px">At <strong>KSh 9,000 exc. VAT*</strong>, the Dahua <code>DH-P3D-3F-PV-P</code> beats comparable two-way PoE cameras in Kenya by <strong>KSh 6,500&ndash;14,000 per unit</strong>. Full 54-model list across Dahua, Hikvision, HiLook, UNV, Tiandy, VIGI, Tapo, Reolink, IMOU, EZVIZ &amp; eufy is in the Excel workbook.</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>*User-quoted exc. VAT pricing; market ranges reflect Nairobi distributor listings.</span><span>Slide 8</span></div>
+  </section>
+
+  <!-- SLIDE 9: TIMELINE & HANDOVER -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Delivery Plan</div><h2>Fast 1&ndash;2 Day Turnkey Installation Workflow</h2></div>
+      <div class="badge">Zero Guesswork</div>
+    </div>
+    <div class="s-body">
+      <div class="timeline">
+        <div class="step">
+          <div class="snum">1</div>
+          <h4>Procurement &amp; Bench Test</h4>
+          <p>Confirm final option, verify <code>-P</code> / <code>-A</code> SKUs, check VAT invoices, format HDD inside NVR and bench-test all 4 cameras.</p>
+          <div class="dur">Half Day</div>
+        </div>
+        <div class="step">
+          <div class="snum">2</div>
+          <h4>Cabling &amp; Mounting</h4>
+          <p>Route pure-copper Cat6 through 20mm PVC conduit, mount IP66 boxes with drip loops, crimp T568B plugs &amp; test every pin.</p>
+          <div class="dur">Day 1</div>
+        </div>
+        <div class="step">
+          <div class="snum">3</div>
+          <h4>Commissioning &amp; App</h4>
+          <p>Connect PoE1&ndash;4 + LAN0 uplink, connect UPS &amp; surge strip, calibrate camera angles, motion zones, night LEDs &amp; audio levels.</p>
+          <div class="dur">Day 1 / 2</div>
+        </div>
+        <div class="step done">
+          <div class="snum">4</div>
+          <h4>Handover &amp; Training</h4>
+          <p>Install DMSS app on client phones, test two-way talk &amp; push alerts, simulate blackout on UPS, deliver wiring sheet &amp; passwords.</p>
+          <div class="dur">Sign-Off</div>
+        </div>
+      </div>
+
+      <div class="g3" style="margin-top:8px">
+        <div class="card"><h3>Client Deliverables</h3><ul><li>Full 4-camera live &amp; recorded system</li><li>DMSS app configured on client devices</li><li>Printed &amp; digital wiring diagram</li><li>Itemized invoice &amp; admin credentials</li></ul></div>
+        <div class="card"><h3>Site Pre-Checks</h3><ul><li>Confirm indoor cabinet/shelf location for NVR &amp; UPS</li><li>Verify Wi-Fi router proximity to NVR <code>LAN0</code></li><li>Walk camera angles before drilling masonry</li></ul></div>
+        <div class="card"><h3>Support &amp; Expansion</h3><ul><li>2 spare video ch on Opt 1&ndash;2 (0 on Opt 3; dual-lens = 2 ch each)</li><li>Verify supplier warranty per SKU (typically 12&ndash;24 mo)</li><li>Single SATA bay supports up to 8TB HDD upgrade</li></ul></div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Timeline assumes standard single-compound residential/office access in Nairobi metro.</span><span>Slide 9</span></div>
+  </section>
+
+  <!-- SLIDE 10: HOW TO ACCESS YOUR CAMERA FEEDS -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Day-to-Day Operation</div><h2>How to Access Live Feeds, Playback &amp; Two-Way Talk</h2></div>
+      <div class="badge" style="background:#DDEBF7;color:#0B5394;border-color:#93C5FD">DMSS &bull; Local HDMI &bull; PC</div>
+    </div>
+    <div class="s-body" style="gap:11px">
+      <div class="g3">
+        <!-- 1. Mobile DMSS -->
+        <div class="card" style="border-top:4px solid #0B5394">
+          <h3>1. Phone &mdash; DMSS App <span class="pill pill-poe">Primary</span></h3>
+          <ol style="margin-left:16px;font-size:11.3px;line-height:1.5;color:#1E293B">
+            <li>Install <strong>DMSS</strong> (iOS App Store / Google Play).</li>
+            <li>Create a free account &amp; tap <strong>+ &rarr; SN/Scan</strong>.</li>
+            <li>Scan the NVR's <strong>P2P QR code</strong> (<em>Main Menu &rarr; Network &rarr; P2P</em>) and enter NVR login.</li>
+            <li>Tap <strong>Ch 1&ndash;6</strong> for live view, <strong>Mic icon</strong> for two-way talk (Gate/Door), or <strong>Playback</strong> for history.</li>
+            <li>Enable <strong>Push Alerts</strong> for AI human/vehicle events.</li>
+          </ol>
+        </div>
+
+        <!-- 2. Local Monitor -->
+        <div class="card" style="border-top:4px solid #1E6F3F">
+          <h3>2. Local TV / Monitor <span class="pill pill-2w">No Internet</span></h3>
+          <ol style="margin-left:16px;font-size:11.3px;line-height:1.5;color:#1E293B">
+            <li>Plug any monitor/TV into NVR <strong>HDMI1</strong> (4K) or <strong>VGA</strong> + USB mouse.</li>
+            <li>Sign in with your admin password (works offline even if ISP is down).</li>
+            <li>Multi-cam grid uses smooth <strong>sub-streams</strong>; <strong>double-click</strong> any tile for full-res main stream.</li>
+            <li>Right-click &rarr; <strong>Playback / Backup</strong> to export clips straight to a USB flash drive.</li>
+          </ol>
+        </div>
+
+        <!-- 3. PC / Laptop -->
+        <div class="card" style="border-top:4px solid #B45309">
+          <h3>3. Laptop / PC <span class="pill pill-mic">Home Wi-Fi</span></h3>
+          <ol style="margin-left:16px;font-size:11.3px;line-height:1.5;color:#1E293B">
+            <li><strong>Web UI (local Wi-Fi):</strong> open <code>http://192.168.1.100</code>* in Chrome/Edge to view feeds, export MP4, or tweak settings.</li>
+            <li><strong>Desktop App (recommended):</strong> install free <strong>Dahua SmartPSS Lite</strong> (Windows/Mac) for multi-screen view &amp; remote P2P login.</li>
+            <li><em>*Confirm the NVR's exact IP on your router's DHCP list during handover.</em></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card" style="background:#F0F6FC;border-color:#93C5FD;padding:10px 14px">
+          <strong style="font-size:11.8px;color:#0B5394">Channel Map in DMSS / Monitor (Option 2 &mdash; 6 of 8 Used)</strong>
+          <table style="margin-top:5px;font-size:10.6px">
+            <tbody>
+              <tr><td><strong>Ch 1 &amp; Ch 2</strong></td><td>Main Gate (<code>DH-P3D-3F-PV-P</code>) &mdash; Fixed Wide + PT Tracking</td><td><span class="pill pill-2w">2-Way</span></td></tr>
+              <tr><td><strong>Ch 3 &amp; Ch 4</strong></td><td>Driveway / Door (<code>DH-P3D-3F-PV-P</code>) &mdash; Fixed Wide + PT Tracking</td><td><span class="pill pill-2w">2-Way</span></td></tr>
+              <tr><td><strong>Ch 5 &amp; Ch 6</strong></td><td>Side Yard &amp; Rear Wall (<code>DH-IPC-HDW1431T1-A</code>, 4MP)</td><td><span class="pill pill-mic">Mic</span></td></tr>
+              <tr><td><strong>Ch 7 &amp; Ch 8</strong></td><td><em>Spare channels reserved for future expansion</em></td><td><span class="pill" style="background:#E5E7EB;color:#475569">Free</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="background:#FEF2F2;border-color:#FCA5A5;padding:10px 14px">
+          <strong style="font-size:11.8px;color:#991B1B">Security &amp; Sharing Rules (Must Do on Handover)</strong>
+          <ul style="font-size:11px;line-height:1.5;margin-top:4px">
+            <li><strong>Change default admin password</strong> immediately &amp; store safely.</li>
+            <li><strong>Share safely:</strong> create a separate <em>View-Only</em> user account for family or guards (don't share your admin login).</li>
+            <li><strong>Use P2P (DMSS) only:</strong> do <em>not</em> port-forward <code>37777</code> or <code>80</code> on your router to the public internet.</li>
+            <li><strong>Keep router on UPS</strong> so phone alerts &amp; remote talk stay live during power cuts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Tip: Keep each dual-lens camera's 2nd lens manually mapped to Ch 2 / Ch 4 during commissioning.</span><span>Slide 10</span></div>
+  </section>
+
+  <!-- SLIDE 11: NEXT STEPS & CLIENT SIGN-OFF -->
+  <section class="slide">
+    <div class="s-head">
+      <div><div class="kicker">Client Decision</div><h2>Select Your Package &amp; Confirm to Proceed</h2></div>
+      <div class="badge vat-badge">Showing: Exc. 16% VAT</div>
+    </div>
+    <div class="s-body">
+      <div class="g3">
+        <button class="pick-btn" id="pick1" onclick="selectPkg(1)">
+          <div style="font-size:11px;font-weight:700;color:#475569">OPTION 1</div>
+          <div style="font-size:15px;font-weight:800;color:#0F2340;margin:2px 0">Budget PoE Hybrid</div>
+          <div style="font-size:20px;font-weight:800;color:#0B5394" data-exc="73280">KSh 73,280</div>
+          <div style="font-size:10.5px;color:#64748B">2 &times; 6MP Dual + 2 &times; 2MP Bullet &bull; 1TB</div>
+        </button>
+        <button class="pick-btn selected" id="pick2" onclick="selectPkg(2)">
+          <div style="font-size:11px;font-weight:700;color:#1E6F3F">OPTION 2 &#9733; RECOMMENDED</div>
+          <div style="font-size:15px;font-weight:800;color:#0F2340;margin:2px 0">Balanced PoE Hybrid</div>
+          <div style="font-size:20px;font-weight:800;color:#1E6F3F" data-exc="76680">KSh 76,680</div>
+          <div style="font-size:10.5px;color:#64748B">2 &times; 6MP Dual + 2 &times; 4MP Eyeball &bull; 1TB</div>
+        </button>
+        <button class="pick-btn" id="pick3" onclick="selectPkg(3)">
+          <div style="font-size:11px;font-weight:700;color:#475569">OPTION 3</div>
+          <div style="font-size:15px;font-weight:800;color:#0F2340;margin:2px 0">Premium Full PoE</div>
+          <div style="font-size:20px;font-weight:800;color:#0F2340" data-exc="87180">KSh 87,180</div>
+          <div style="font-size:10.5px;color:#64748B">4 &times; 6MP Dual-Lens PTZ &bull; 2TB HDD</div>
+        </button>
+      </div>
+
+      <div class="card" id="selectedSummary" style="background:#F0FAF3;border-color:#86EFAC;flex-direction:row;justify-content:space-between;align-items:center;padding:12px 18px">
+        <div style="font-size:12.5px">
+          <strong>Selected for Approval:</strong> <span id="selName">Option 2 &mdash; Balanced PoE Hybrid (Recommended)</span><br/>
+          <span style="font-size:11px;color:#475569">Final quote subject to supplier VAT confirmation, site walkthrough &amp; exact cable run length.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="action-link green" href="Conrade_Option2_PacketTracer_Diagram.html" target="_blank">Wiring Diagram</a>
+          <a class="action-link" href="Conrade_CCTV_Full_Itemized_PoE_Proposal_v2.xlsx">Full Excel BOM</a>
+        </div>
+      </div>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <strong>CLIENT APPROVAL (Conrade)</strong>
+          <div class="sig-line"></div>
+          <div style="display:flex;justify-content:space-between;color:#64748B;font-size:10.5px"><span>Name &amp; Signature</span><span>Date</span></div>
+        </div>
+        <div class="sig-box">
+          <strong>PREPARED &amp; SUBMITTED BY</strong>
+          <div class="sig-line"></div>
+          <div style="display:flex;justify-content:space-between;color:#64748B;font-size:10.5px"><span>Installer / Lead Engineer</span><span>Date</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Thank you for considering our proposal. Print / Save PDF creates a clean 11-page landscape deck.</span><span>Slide 11</span></div>
+  </section>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav-bar">
+  <button class="arrow-btn" id="prevBtn" onclick="go(-1)">&larr; Prev</button>
+  <div id="dots" style="display:flex;gap:7px;align-items:center"></div>
+  <button class="arrow-btn" id="nextBtn" onclick="go(1)">Next &rarr;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  let cur = 0;
+  let incVat = false;
+  let currentBom = 2;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'ndot' + (i === 0 ? ' active' : '');
+    b.title = 'Slide ' + (i + 1);
+    b.onclick = () => goTo(i);
+    dotsWrap.appendChild(b);
+  });
+
+  function goTo(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    Array.from(dotsWrap.children).forEach((d, idx) => d.classList.toggle('active', idx === cur));
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === slides.length - 1;
+  }
+  function go(delta) { goTo(cur + delta); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  function fmt(n) {
+    return 'KSh ' + Math.round(n).toLocaleString('en-KE');
+  }
+  function calc(exc) {
+    return incVat ? exc * 1.16 : exc;
+  }
+
+  function updatePrices() {
+    document.querySelectorAll('[data-exc]').forEach(el => {
+      const exc = parseFloat(el.getAttribute('data-exc'));
+      el.textContent = fmt(calc(exc));
+    });
+    document.querySelectorAll('.vat-sub').forEach((el, idx) => {
+      const excs = [73280, 76680, 87180];
+      const e = excs[idx];
+      el.textContent = incVat
+        ? 'Inc. 16% VAT* • Exc. VAT: ' + fmt(e)
+        : 'Exc. VAT* • Inc. 16% VAT: ' + fmt(e * 1.16);
+    });
+    const label = incVat ? 'Showing: Inc. 16% VAT' : 'Showing: Exc. 16% VAT';
+    document.querySelectorAll('.vat-badge').forEach(el => el.textContent = label);
+    const vb = document.getElementById('vatToggle');
+    vb.textContent = incVat ? 'Prices: Inc. 16% VAT' : 'Prices: Exc. 16% VAT';
+    vb.classList.toggle('active', incVat);
+    vb.classList.toggle('vat-on', !incVat);
+    renderBom(currentBom);
+  }
+
+  function toggleVat() {
+    incVat = !incVat;
+    updatePrices();
+  }
+
+  // Exact BOM data matching Conrade_CCTV_Full_Itemized_PoE_Proposal_v2.xlsx
+  const sharedC = [
+    ['Network Cable', 'Outdoor Cat6 Pure Copper + RJ45 Boots (305m roll)', 1, 4500, false],
+    ['RJ-45 Connectors', 'RJ-45 Jackets + Clips (E-Grade Copper Jack)', 1, 1000, false],
+    ['Mounting Clips', 'Clipsal 8mm / 10mm Cable Clips', 2, 150, true],
+    ['Junction Boxes', 'Waterproof IP66 Camera Box (100×100×70mm)', 4, 220, true],
+    ['Conduit / Trunking', '20mm PVC Conduit / Mini Trunking (3m lengths)', 6, 150, true],
+    ['Consumables', 'Weatherproof Tape, Cable Ties, Screws & Rawl Plugs', 1, 800, true],
+  ];
+  const sharedD = [
+    ['Camera Installation', 'Mounting, Cat6 routing, T568B crimping & sealing', 4, 2000, true],
+    ['NVR & DMSS Setup', 'HDD format, motion/audio alerts, DMSS app & testing', 1, 2500, true],
+    ['Transport / Logistics', 'Delivery & technician transport (Nairobi metro)', 1, 1500, true],
+  ];
+  const boms = {
+    1: {
+      a: [
+        ['Two-Way Audio (Entries)', 'Dahua Picoo Dual D1 (DH-P3D-3F-PV-P) — 6MP Dual PTZ', 2, 9000, false],
+        ['Mic Only (Perimeter)', 'Dahua Entry 2MP IR Bullet (DH-IPC-HFW1230S1-A) — PoE', 2, 3800, true],
+      ],
+      b: [
+        ['PoE NVR', 'Dahua DHI-NVR1108HS-8P-S3/H (8-ch, 8 PoE ports)', 1, 15000, false],
+        ['Hard Drive (1TB)', '1TB Seagate SkyHawk / WD Purple Surveillance HDD', 1, 5000, false],
+        ['Backup Power (UPS)', 'Mercury 650VA Maverick Line-Interactive UPS', 1, 5500, true],
+        ['Surge Protection', '6-Way Surge Protector Power Extension', 1, 1800, true],
+      ],
+    },
+    2: {
+      a: [
+        ['Two-Way Audio (Entries)', 'Dahua Picoo Dual D1 (DH-P3D-3F-PV-P) — 6MP Dual PTZ', 2, 9000, false],
+        ['Mic Only (Perimeter)', 'Dahua Entry 4MP IR Eyeball (DH-IPC-HDW1431T1-A) — PoE', 2, 5500, true],
+      ],
+      b: [
+        ['PoE NVR', 'Dahua DHI-NVR1108HS-8P-S3/H (8-ch, 8 PoE ports)', 1, 15000, false],
+        ['Hard Drive (1TB)', '1TB Seagate SkyHawk / WD Purple Surveillance HDD', 1, 5000, false],
+        ['Backup Power (UPS)', 'Mercury 650VA Maverick Line-Interactive UPS', 1, 5500, true],
+        ['Surge Protection', '6-Way Surge Protector Power Extension', 1, 1800, true],
+      ],
+    },
+    3: {
+      a: [
+        ['Two-Way Audio (All 4)', 'Dahua Picoo Dual D1 (DH-P3D-3F-PV-P) — 6MP Dual PTZ', 4, 9000, false],
+      ],
+      b: [
+        ['PoE NVR', 'Dahua DHI-NVR1108HS-8P-S3/H (8-ch, 8 PoE ports)', 1, 15000, false],
+        ['Hard Drive (2TB)', '2TB Seagate SkyHawk / WD Purple Surveillance HDD', 1, 8500, true],
+        ['Backup Power (UPS)', 'Mercury 650VA Maverick Line-Interactive UPS', 1, 5500, true],
+        ['Surge Protection', '6-Way Surge Protector Power Extension', 1, 1800, true],
+      ],
+    }
+  };
+
+  function rowHtml(arr) {
+    return arr.map(([item, spec, qty, up, est]) => {
+      const cls = est ? ' class="r est"' : ' class="r"';
+      return `<tr><td>${item}</td><td>${spec}</td><td class="c">${qty}</td><td${cls}>${up.toLocaleString('en-KE')}</td><td${cls}>${(qty*up).toLocaleString('en-KE')}</td></tr>`;
+    }).join('');
+  }
+  function sumArr(arr) { return arr.reduce((s, r) => s + r[2]*r[3], 0); }
+
+  function renderBom(opt) {
+    const d = boms[opt];
+    const sA = sumArr(d.a), sB = sumArr(d.b), sC = sumArr(sharedC), sD = sumArr(sharedD);
+    const exc = sA + sB + sC + sD;
+    const vat = exc * 0.16;
+    const inc = exc + vat;
+    const html =
+      `<tr class="sec"><td colspan="5">A. CAMERAS (100% NATIVE PoE &mdash; ZERO SPLITTERS)</td></tr>` + rowHtml(d.a) +
+      `<tr class="sec"><td colspan="5">B. RECORDING, STORAGE &amp; POWER BACKUP</td></tr>` + rowHtml(d.b) +
+      `<tr class="sec"><td colspan="5">C. CABLING, WEATHERPROOFING &amp; MOUNTING</td></tr>` + rowHtml(sharedC) +
+      `<tr class="sec"><td colspan="5">D. INSTALLATION, SETUP &amp; LOGISTICS LABOR</td></tr>` + rowHtml(sharedD) +
+      `<tr class="sub"><td colspan="4">Subtotal &mdash; Exc. VAT* (A: ${sA.toLocaleString()} | B: ${sB.toLocaleString()} | C: ${sC.toLocaleString()} | D: ${sD.toLocaleString()})</td><td class="r">${fmt(exc)}</td></tr>` +
+      (incVat
+        ? `<tr class="sub"><td colspan="4">Estimated 16% VAT*</td><td class="r">${fmt(vat)}</td></tr><tr class="tot"><td colspan="4">TURNKEY GRAND TOTAL &mdash; INC. 16% VAT*</td><td class="r">${fmt(inc)}</td></tr>`
+        : `<tr class="tot"><td colspan="4">TURNKEY TOTAL &mdash; EXC. VAT* (Inc. 16% VAT: ${fmt(inc)})</td><td class="r">${fmt(exc)}</td></tr>`);
+    document.getElementById('bomBody').innerHTML = html;
+  }
+
+  function showBom(opt) {
+    currentBom = opt;
+    [1,2,3].forEach(n => document.getElementById('tab' + n).classList.toggle('active', n === opt));
+    renderBom(opt);
+  }
+
+  const pkgLabels = {
+    1: 'Option 1 — Budget PoE Hybrid (2 × 6MP Dual + 2 × 2MP Bullet, 1TB)',
+    2: 'Option 2 — Balanced PoE Hybrid (Recommended — 2 × 6MP Dual + 2 × 4MP Eyeball, 1TB)',
+    3: 'Option 3 — Premium Full PoE (4 × 6MP Dual-Lens PTZ, 2TB HDD)'
+  };
+  function selectPkg(n) {
+    [1,2,3].forEach(k => document.getElementById('pick' + k).classList.toggle('selected', k === n));
+    document.getElementById('selName').textContent = pkgLabels[n];
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  renderBom(2);
+  goTo(0);
+</script>
+</body>
+</html>
